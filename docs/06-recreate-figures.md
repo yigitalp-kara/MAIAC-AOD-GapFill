@@ -25,3 +25,11 @@ python scripts/plot_readme_examples.py --out-dir docs/images \
 ```
 
 If the Natural Earth 1:50m coastline and land boundary shapefiles are outside the local Cartopy data directory, pass their paths with `--coastline` and `--borders`.
+
+To render a date from an available full-domain archive, pass the date and archive root. The command reads the existing daily NetCDF and writes the comparison PNG.
+
+```sh
+python scripts/plot_readme_examples.py --date 2022-03-18 \
+  --archive results/rebuild_2026_12_09/full_domain_rf_extension_v3 \
+  --out-dir docs/images
+```

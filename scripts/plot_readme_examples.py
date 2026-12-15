@@ -63,10 +63,7 @@ def plot(source, out_dir, coastline, borders):
     coast_lines = polylines(coastline, bounds)
     border_lines = polylines(borders, bounds)
 
-    aod_map = matplotlib.colormaps['YlGnBu'].copy()
-    aod_map.set_bad(MISSING)
-    aod_map.set_under('#f4f8f1')
-    aod_map.set_over('#081737')
+    aod_map = matplotlib.colormaps['jet'].with_extremes(bad=MISSING)
     aod_norm = PowerNorm(gamma=.6, vmin=0, vmax=2.5)
     geometry_map = ListedColormap([MISSING, TERRA, AQUA, BOTH])
     geometry_norm = BoundaryNorm(np.arange(5) - .5, geometry_map.N)
@@ -139,11 +136,22 @@ def plot(source, out_dir, coastline, borders):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('netcdf', type=Path, nargs='+', help='Daily full-domain AOD NetCDFs')
+    parser.add_argument('netcdf', type=Path, nargs='*', help='Daily full-domain AOD NetCDFs')
+    parser.add_argument('--date', type=date.fromisoformat, help='Select YYYY-MM-DD from an existing archive')
+    parser.add_argument('--archive', type=Path, help='Full-domain archive root containing days/')
     parser.add_argument('--out-dir', type=Path, required=True)
     parser.add_argument('--coastline', type=Path, default=COAST, help='Natural Earth 1:50m coastline .shp')
     parser.add_argument('--borders', type=Path, default=BORDER, help='Natural Earth 1:50m land borders .shp')
     args = parser.parse_args()
+    if args.date is not None:
+        if args.archive is None or args.netcdf:
+            parser.error('--date requires --archive and no positional NetCDF paths')
+        args.netcdf = [args.archive / 'days' / args.date.isoformat() / 'aod550.nc']
+    elif args.archive is not None or not args.netcdf:
+        parser.error('provide NetCDF paths or use --date with --archive')
+    for path in args.netcdf:
+        if not path.is_file():
+            parser.error(f'daily NetCDF file not found: {path}')
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for path in args.netcdf:
         plot(path, args.out_dir, args.coastline, args.borders)
