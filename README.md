@@ -11,6 +11,19 @@ This repository contains the experiment and production code for daily 550 nm aer
 
 [Workflow](#workflow) · [Türkçe çalışma akışı](README.tr.md)
 
+## Main benchmark results
+
+On the independent **2022–2025** transferred-mask MAIAC benchmark, RF–SF achieved the lowest RMSE among six prespecified configurations. Its RMSE was **32.5% lower than CAMS EAC4** and **20.5% lower than the same residual forest alone**. [Independent validation design](docs/04-calibrate-and-test.md)
+
+| Evaluation cohort | RF–SF | CAMS reference |
+| --- | ---: | ---: |
+| Withheld MAIAC retrievals under transferred real-gap masks | **0.1077** | 0.1594 |
+| Withheld MAIAC retrievals more than 100 km from retained support | **0.1156** | 0.1305 |
+| AERONET measurements at genuine MAIAC gaps | 0.1014 | **0.0961** |
+| Daily AERONET comparisons when the product includes a gap | 0.0977 | **0.0833** |
+
+The MAIAC benchmark uses withheld satellite retrievals as the reference. The AERONET comparison uses independent ground measurements. Beyond 100 km, the result comes from the residual forest because the local fusion weight reaches zero at 25 km. The daily CAMS reference retains valid MAIAC retrievals and uses CAMS to fill the gaps. [Low- and high-AOD results](#adapting-the-workflow-to-another-region)
+
 ## Run one day
 
 Set up your personal Earthdata, ADS and CDS access and install the study environment once. Then select a date:

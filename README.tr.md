@@ -9,6 +9,19 @@ Bu depo 2003–2025 dönemi için 0,05° çözünürlüklü günlük AOD₅₅�
 - Örnekleme yöntemleri ve coğrafi test alanları **284 Random Forest eğitimi ve 900 mekânsal füzyon konfigürasyonu** ile değerlendirildi. [Model deneyleri](docs/03-compare-models.md)
 - **0,05° çözünürlükte 8.401 günlük grid** üretildi. Her günlük dosya 1,6 milyon hücre içeriyor. Tam arşiv **13,44 milyar hücre-gün** kapsıyor. [Günlük arşiv](docs/05-produce-archive.md)
 
+## Ana deney sonuçları
+
+Bağımsız **2022–2025** testinde RF–SF, gerçek veri boşluklarından aktarılan maskelerle sınanan MAIAC gözlemlerinde önceden belirlenmiş altı yöntem arasında en düşük RMSE’yi verdi. RMSE, **CAMS EAC4’e göre %32,5**, **tek başına çalışan aynı artık RF modeline göre %20,5** daha düşüktü. [Bağımsız doğrulama tasarımı](docs/04-calibrate-and-test.md)
+
+| Test grubu | RF–SF | CAMS referansı |
+| --- | ---: | ---: |
+| Gerçek boşluk desenleriyle maskelenen MAIAC gözlemleri | **0,1077** | 0,1594 |
+| En yakın geçerli uydu gözlemine 100 km’den uzak MAIAC hedefleri | **0,1156** | 0,1305 |
+| Gerçek MAIAC boşluklarında AERONET ölçümleri | 0,1014 | **0,0961** |
+| Boşluk içeren günlük ürünün AERONET karşılaştırması | 0,0977 | **0,0833** |
+
+MAIAC testinde maskelenen uydu gözlemleri, AERONET testinde ise bağımsız yer ölçümleri referans alındı. Mekânsal füzyonun ağırlığı 25 km’de sıfıra indiği için 100 km ötesindeki değerler artık RF tahminidir. Günlük CAMS karşılaştırması geçerli MAIAC gözlemlerini koruyup boşlukları CAMS ile doldurur. [Düşük ve yüksek AOD sonuçları](#başka-bir-bölgede-kullanım)
+
 Kendi Earthdata, ADS ve CDS erişimini bir kez yapılandırdıktan sonra bir gün seç:
 
 ```sh
