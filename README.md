@@ -2,6 +2,13 @@
 
 This repository contains the experiment and production code for daily 550 nm aerosol optical depth (AOD) reconstruction on a 0.05° grid from 10° to 50° N and 30° W to 70° E. The analysis uses 2003–2025 MODIS Terra/Aqua MAIAC retrievals, CAMS EAC4 and ERA5 predictors aligned to nominal overpass times, and AERONET Version 3 Level 2.0 observations for ground comparison.
 
+## Study scale
+
+- **420,034 MAIAC granules** and **26.18 billion gridded overpass records** processed across 23 years of Terra and Aqua observations. [Data preparation](docs/01-prepare-inputs.md)
+- **222.47 million candidate training rows** prepared during model development. The released residual RF was fitted on **5,222,400 rows** spanning 5,100 days. [Benchmark design](docs/02-build-benchmark.md)
+- **284 random-forest fits and 900 spatial configurations** evaluated across sampling strategies, geographic holdouts and fusion settings. [Model experiments](docs/03-compare-models.md)
+- **8,401 daily grids at 0.05°**, each with 1.6 million cells, for a total of **13.44 billion grid-cell days** in the full-domain product. [Daily archive](docs/05-produce-archive.md)
+
 [Workflow](#workflow) · [Türkçe çalışma akışı](README.tr.md)
 
 ## Run one day
@@ -36,7 +43,7 @@ Each figure compares the available **MAIAC observations**, the **CAMS EAC4 refer
 | --- | --- | --- |
 | [01. Prepare inputs](docs/01-prepare-inputs.md) | Inventory MAIAC, index CAMS and ERA5, and align predictor times | Orbit metadata, GRIB indices and development features |
 | [02. Build the benchmark](docs/02-build-benchmark.md) | Assign dates and geographic holdouts, build development samples, and transfer real gaps | Audited phase calendars, masks, target samples and retained-support distances |
-| [03. Compare models](docs/03-compare-models.md) | Fit RF variants, evaluate spatial fusion and measure candidate cost | 284 RF fits, 900 spatial recipes, paired comparisons and the selected model specification |
+| [03. Compare models](docs/03-compare-models.md) | Fit RF variants, evaluate spatial fusion and measure candidate cost | RF fit registry, spatial recipe scores, paired comparisons and the selected model specification |
 | [04. Calibrate and test](docs/04-calibrate-and-test.md) | Calibrate intervals and evaluate six prespecified models on held-out dates | Satellite and AERONET error tables, interval diagnostics and event results |
 | [05. Produce the daily archive](docs/05-produce-archive.md) | Apply the selected RF and fusion settings and write the daily grids | NetCDF files with orbit layers, full-domain AOD and source flags |
 | [06. Recreate the figures](docs/06-recreate-figures.md) | Analyse outputs and recreate the experiment atlas | Taylor diagrams, candidate rankings, feature importance, maps and robustness figures |
