@@ -2,6 +2,18 @@
 
 Collect MCD19A2 Collection 6.1 HDF tiles covering the study domain, the CAMS EAC4 and ERA5 single-level GRIB files, and AERONET Version 3 Level 2.0 measurements for 2003–2025. The native AERONET readers expect one Parquet file per year, named `AERONET_V3_L2_AOD_YYYY.parquet`. Use the column contract `RAW_COLUMNS` in [the AERONET loader](../src/revision/aeronet_tuning_cohort.py). The default location is `data/AERONET_V3_L2/`. To use a different location, update `aeronet_root` in the [calendar](../config/full_record_design_v1.json) and [tuning cohort](../config/aeronet_tuning_cohort_v1.json) configs and set `AOD_AERONET_ROOT` for the calibration, test and production runners.
 
+## Configure personal data access
+
+Set up the data services locally under the account that will run the downloads.
+
+| Data source | Credential setup |
+| --- | --- |
+| MODIS MAIAC | Sign in with your own NASA Earthdata Login through the download client. The inventory scripts read the resulting HDF tiles from disk. [Earthdata authentication](https://earthaccess.readthedocs.io/en/stable/user/howto/authenticate/) |
+| CAMS EAC4 | Save your ADS API token in `~/.adsapirc` for the study downloader. Use the configuration shown by ADS and keep this ADS file separate from the ERA5 configuration. [ADS API setup](https://ads.atmosphere.copernicus.eu/how-to-api) |
+| ERA5 | Save your CDS API token in `~/.cdsapirc`. [CDS API setup](https://cds.climate.copernicus.eu/how-to-api) |
+
+Accept the CAMS EAC4 and ERA5 dataset terms under your own account before submitting requests. Keep credentials in the local user configuration outside the repository. The predictor downloader uses the configured credential for the relevant service and reports request states with sanitized messages. Existing NetCDF examples can be plotted directly from the local archive.
+
 ## Inventory native tiles
 
 ```sh
@@ -14,7 +26,7 @@ The filename inventory checks expected dates and tiles. The orbit inventory read
 
 ## Register and index the predictor files
 
-The [hour-grouped acquisition plan](../config/subdaily_download_plan_by_utc_v1.json) records the exact bounding boxes, UTC hours, parameters, date windows and filenames. It includes the 12 UTC ERA5 source reused in the study; its recorded fingerprint describes that specific input. The plan's `output_root` defaults to `data/subdaily_predictors`. The [download runner](../scripts/download_subdaily_predictors.py) takes an explicit plan, dataset and output root and validates the GRIB structure. Credentials belong in the user's ADS/CDS client configuration.
+The [hour-grouped acquisition plan](../config/subdaily_download_plan_by_utc_v1.json) records the exact bounding boxes, UTC hours, parameters, date windows and filenames. It includes the 12 UTC ERA5 source reused in the study; its recorded fingerprint describes that specific input. The plan's `output_root` defaults to `data/subdaily_predictors`. The [download runner](../scripts/download_subdaily_predictors.py) takes an explicit plan, dataset and output root and validates the GRIB structure.
 
 To request new downloads, install the acquisition clients separately with `python -m pip install -r environment/requirements-subdaily.lock.txt`.
 The indexing stage also requires a locally generated completion manifest. Its contract is in [`load_sources`](../src/revision/subdaily.py). It links the acquisition-plan SHA-256 to the validated file path, size, modification time, digest and message count for each job. Existing indices are tied to their source file identities, so an index must be rebuilt when its inputs move.

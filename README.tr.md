@@ -13,4 +13,6 @@ Ana sayfadaki üç örnekte MAIAC, CAMS ve RF–SF ürünü aynı AOD renk ölç
 5. [Günlük NetCDF üretimi](docs/05-produce-archive.md). Birleştirilmiş AOD, Terra/Aqua katmanları ve hücre bazında kaynak bilgisi.
 6. [Grafikler ve sonuç tabloları](docs/06-recreate-figures.md). Tüm adayların Taylor diyagramları, sıralamalar, değişken önemleri, haritalar ve sağlamlık analizleri.
 
+Veri indirme işlemleri kullanıcının kendi Earthdata hesabı ve ADS/CDS erişim bilgileriyle yürütülür. Kullanıcı erişimi kendi makinesinde bir kez yapılandırır. [Veri erişimi kurulumu](docs/01-prepare-inputs.md#configure-personal-data-access).
+
 Kurulum ve test komutları [ana README'de](README.md). Kaynak veriler, üretilen maskeler, eğitilmiş model dosyaları ve günlük NetCDF arşivi çalışma akışının harici girdileri ve çıktılarıdır.
