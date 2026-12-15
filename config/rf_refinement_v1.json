@@ -1,0 +1,23 @@
+{
+  "version": "rf_refinement_v1",
+  "protocol": "config/expanded_tuning_protocol_v1.json",
+  "stage_a_source": "results/rebuild_2026_12_06/rf_stage_a_v1",
+  "stage_b_source": "results/rebuild_2026_12_07/rf_stage_b_v1",
+  "development_source": "results/rebuild_2026_12_05/full_development_v1",
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "training_cap": 1024,
+  "evaluation_cap": 256,
+  "minimum_native": 1,
+  "pools": ["primary", "west", "central", "east"],
+  "fit_budget": 64,
+  "sampling_stage": "tuning_refinement",
+  "candidates": "Exactly the 16 architecture/sampling pairs selected by the completed stage B registered refinement rule: natural plus the lower mean-four-context-MSE non-natural arm for each architecture. Recompute the decision from all 96 stage B scores before execution.",
+  "training": "All 5100 eligible development dates. Natural ranks 1..min(1024,N); enriched stratum prefixes use the originally recorded tuning_refinement quotas. Verify that the 256-row stage A/B selections are preserved within the larger samples. Equal daily budgets across arms; positive inclusion for every nonempty stratum.",
+  "weights": "Natural and unweighted enriched use 1/n_date. Enriched_ipw uses (N_h/n_h)/N_date. Every nonempty date totals one; weights restore the within-date observed distribution only.",
+  "evaluation": "Keep stage A/B evaluation matrices byte-identical, including all 1067 tuning dates, target ranks up to 256 per case, masks, empty cases, and distance diagnostics. The training-size comparison changes training rows only. The separate stored 1024-target evaluation sample is not used here.",
+  "rf": "Reuse the common stage A setting and seed 42 unchanged. Signed direct and residual prediction arithmetic and feature lists are identical to stage B. No tuning date enters training.",
+  "selection": "Rank all 16 candidates by equal-four-context mean of balanced real-mask MSE. For later seed confirmation retain the two lowest empirical risks plus both natural anchors, deduplicated; exact ties sort by architecture then sampling arm. This does not select a production model.",
+  "comparisons": "Save per-date MSE pairs and point RMSE differences against each matching stage B 256-row fit. Every case and scoring date must match exactly; do not claim statistical superiority from point differences. Date bootstrap and dependence sensitivity remain separate reporting work.",
+  "runtime": "Four simultaneous models with eight threads per fit. Concurrent timings and worker-lifetime peak RSS are not isolated production cost measures.",
+  "closure": "Exploratory refinement only. Calibration/final scientific values remain closed. This job does not launch seed confirmation, learning curves, fusion, AERONET or final production."
+}

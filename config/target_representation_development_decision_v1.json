@@ -1,0 +1,27 @@
+{
+  "version": "development_target_representation_decision_v1",
+  "created_utc": "2026-12-05T12:37:19.905282+00:00",
+  "scope": "Working representation for subsequent development and training-design implementation; no production winner or scientific reviewer closure. Decision made after examining development results, not claimed as preregistered.",
+  "within_pass_target": "Retain equal mean of valid native AOD550 pixels in each exact-token grid fragment, with strict QA and the file packed valid range, including valid negative values. Geometry defines row existence and predictor time before target success.",
+  "justification": "On common native pixels and station/pass rows, added within-pass angle/uncertainty/edge weighting did not establish a consistent improvement; 25 km full angle+uncertainty+edge30 RMSE change -0.00230093 with exploratory date-bootstrap interval [-0.00707259,0.00209821]. Equal weighting has no unknown-edge or cross-wavelength uncertainty parameter. This does not establish equivalence or compare full historical daily mosaics.",
+  "daily_estimand": "Mean over geometry-present native pixel-overpasses after reconstruction of every required missing fragment/pass. Use geometry count as temporal/spatial support mass, independent of target availability. This is not a 24-hour mean.",
+  "temporal_sensitivity": [
+    "equal_overpasses",
+    "equal_platforms"
+  ],
+  "incomplete_data": "Do not renormalise away missing predictions and call the result complete. Retain observed-only partial diagnostic and coverage flags. Absent geometry/source has no invented time; a separately verified production fallback remains open.",
+  "model_choice": "No model selected; direct/residual and coordinate/predictor/fusion/sampling axes remain open.",
+  "remaining_before_expanded_tuning": [
+    "Freeze full-record sampling and temporal/spatial/station/event folds.",
+    "Freeze realistic donor sequences and masks with all-fragment support exclusion; recompute distances for the actual temporal support.",
+    "Audit full-grid fragment-to-physical-pass geometry and production behaviour for absent geometry/source.",
+    "Carry native support counts and test predeclared sparse-target sensitivity without selecting or deleting high-error events."
+  ],
+  "evidence_sha256": {
+    "results/rebuild_2026_12_05/target_weight_development_v2/weighting_report.json": "fd7d541dd5d143a7d2e697830b815c2074e357e9b0d6ce790ea8ed6ff9fc57d1",
+    "results/rebuild_2026_12_05/daily_target_development_v1/completion_audit.json": "df0ff7e09246ada2fe3551bfb14c935c5222b800330713ff4b1cc21c49c30ab9",
+    "results/rebuild_2026_12_05/gap_persistence_development_v1/persistence_report.json": "ab1c61b8ec031861b135fc3a85b5f67be4f659027676355649e378df610a7084"
+  },
+  "scientific_reviewer_closure": false,
+  "G1_closed": false
+}

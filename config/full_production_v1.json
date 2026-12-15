@@ -1,0 +1,14 @@
+{
+  "version":"full_production_v1",
+  "calendar_design":"results/rebuild_2026_12_05/full_record_design_v2",
+  "years":[2003,2025],
+  "maximum_minutes":30,
+  "minimum_native":1,
+  "product":"Geometry-native-count weighted complete nominal-orbit daily MAIAC plus frozen RF/innovation fill, signed, no clipping; retained strict-QA raw fragment exactly preserved. Full geographical production support allowed; not the held transfer experiment.",
+  "source_incomplete":"Any registered missing raw tile: do not issue the primary daily product or CAMS comparators on that day. Counts of available source retained, status=4. No geometry: status=0, product NaN. No 24-hour mean or full atmospheric truth claim.",
+  "comparators":"Same geometry-preserving CAMS filler and unblended CAMS; observed-only partial mean distinctly labelled.",
+  "uncertainty":"Use frozen daily-ground empirical 90/95% symmetric absolute residual quantiles only when complete geometry and at least one gap; prediction and missing geometry fraction bins, station-support calibration transferred to gridded product, not guaranteed point truth. No interval on raw-only or undefined cells.",
+  "station_reference":"Full-domain production, AERONET v3 L2.0 AOD550 +/-30 min, >=2 valid measurements per required nominal token, only source-complete and complete-reference daily station location. Geometry weights. Distinguish independent final transfer from descriptive temporal homogeneity throughout all years. Fixed long-location criterion: >=30 complete daily location matches per year in >=15 distinct years; report all location annual and long-location equal-date/site metrics plus CAMS comparators, availability and time diagnostics. No trend inference from annual bias alone.",
+  "output":"Daily CF-style NetCDF4 with latitude/longitude coordinates and provenance; atomic day folder and read-back verification. Full 8401 calendar dates including 56 phase-boundary purge dates, no refit.",
+  "scientific_closure":false
+}

@@ -1,0 +1,25 @@
+{
+  "version": "aeronet_tuning_cohort_v1",
+  "protocol": "config/expanded_tuning_protocol_v1.json",
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "geometry_source": "results/rebuild_2026_12_06/tuning_preparation_v1",
+  "geometry_signature": "6bb58664c22bd5a3b637e7b330039c52bb654a23fef2e467938453252b70bd79",
+  "aeronet_root": "data/AERONET_V3_L2",
+  "expected_dates": 1067,
+  "integration_dates": ["2017-01-15", "2018-07-02", "2019-12-17"],
+  "window_minutes": 30,
+  "minimum_reference_measurements": 2,
+  "universe": "Every eligible tuning date crossed with all station/coordinate identities recorded in that year. Annual location presence is an enumeration frame, not proof the instrument operated on each date. Preserve days without measurements, geometry or sufficient references. Never require MAIAC retrieval success.",
+  "exclusions": "Exclude held station components and station cells in the frozen primary exclusion mask before returning scientific AERONET rows. Keep exact coordinate variants separate; no first-location substitution. Only 2017-2019 eligible dates are requested. All held bands are labels for subsequent model contexts, not reasons to erase primary temporal-validation stations.",
+  "spatial_support": "Containing half-open 0.05-degree grid cell. This prepares product-cell references; it does not replace native 25 km MAIAC collocation or its spatial-support sensitivity.",
+  "temporal_support": "One row per station/location/date/exact nominal token with geometry in its cell. Inclusive +/-30 minutes, same coordinate variant, both platforms use the same rule. A timestamp may support multiple nearby fragments; fragments are not independent physical passes. No timestamp invented for absent geometry. Stop if a required window crosses the registered UTC date.",
+  "reference": "Version 3 Level 2.0 (lev20). Finite nonnegative AOD500 and finite Angstrom440_675 greater than fill sentinel -999. Convert each observation using AOD550=AOD500*(500/550)^Angstrom, reject nonfinite converted values, then average at least two observations. No high-AOD enrichment, truncation, score-based station exclusion or daily reference renormalization.",
+  "missingness": "For geometry-present fragments, actual gap n1 means no valid native retrieval, and actual gap n5 means fewer than five. Keep separate booleans on the same reference universe; do not call the n5-only 1-4-pixel restriction a complete absence of retrieval. Source-incomplete days are flagged and excluded from the primary eligible reference flag; retain their rows diagnostically.",
+  "outputs": "Frozen station-location eligibility ledger, filtered measurements and per-date provenance, fragment references and station-day coverage. No RF/CAMS predictions or performance metrics. Geometry counts and overpass predictors for missing cells still require the next input stage before complete daily comparisons.",
+  "limitations": [
+    "AERONET availability itself depends on observing conditions; this is not proof of all-weather or universally MNAR-unbiased accuracy.",
+    "Reference values are tuning data. Neither withheld stations/outer regions nor calibration/final years enter selection.",
+    "The source pool used for subsequent innovations must retain the existing geographic and temporal exclusions.",
+    "No 12 UTC comparator. No production model selected. No reviewer item closed by this preparation alone."
+  ]
+}

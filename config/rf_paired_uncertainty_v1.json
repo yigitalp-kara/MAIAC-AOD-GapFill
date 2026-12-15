@@ -1,0 +1,37 @@
+{
+  "version": "rf_paired_uncertainty_v1",
+  "protocol": "config/expanded_tuning_protocol_v1.json",
+  "repetitions": 5000,
+  "seed": 20261206,
+  "block_days": 28,
+  "methods": ["utc_date", "moving_block_28_days"],
+  "quantiles": [0.025, 0.975],
+  "quantile_method": "linear",
+  "tuning_dates": 1067,
+  "training_minimum_native": [1, 5],
+  "evaluation_minimum_native": 1,
+  "evaluation_cap": 256,
+  "sources": {
+    "stage_a": {"root": "results/rebuild_2026_12_06/rf_stage_a_v1", "fits": 80, "signature": "fb9e06fbc6358314b84772324d3abe82eb9415dbbadd0098f248dc3b981182dc"},
+    "stage_b": {"root": "results/rebuild_2026_12_07/rf_stage_b_v1", "fits": 96, "signature": "b74399c42423a0343f1f273491b90a0cdb771c413f0980917f868b79ab2c0662"},
+    "refinement": {"root": "results/rebuild_2026_12_07/rf_refinement_v1", "fits": 64, "signature": "616190538a05169e02088d35f1d60bbb4c18253db115476952641ea0aa8d1661"},
+    "seed_confirmation": {"root": "results/rebuild_2026_12_07/rf_seed_confirmation_v1", "fits": 32, "signature": "2858432e8a5dda43021f6ec4082615896080e685b6e6e32de3dcb4cadc860a85"},
+    "learning_curve": {"root": "results/rebuild_2026_12_07/rf_learning_curve_v1", "fits": 4, "signature": "af4f83321d66791f65d19ac5d83f0f13e3ae6cb2d891495a5aaae8a2ad382616"},
+    "min_native": {"root": "results/rebuild_2026_12_07/rf_min_native_v1", "fits": 8, "signature": "a88f7ec87f24e0a9165ae14dfffe55ac24c5f69d890214d9db28dbbfbc0b2d23"}
+  },
+  "registration": "Date bootstrap, 5000 repetitions, seed and 28-day dependence sensitivity were registered in the expanded protocol. This numerical implementation and complete contrast catalogue are fixed after point estimates have been seen but before these confidence intervals are computed. All results are exploratory tuning summaries, not prospective confirmatory tests.",
+  "input_audit": "284 new fitted artifacts plus eight existing CAMS/CAMS-development-bias pool baselines. Verify completed source runs, frozen code, manifests and all consumed summary/case/date/coverage files. Recompute date risks from complete case statistics and require the exact Stage A target populations and weights. This audit does not re-read prediction arrays or fitted forests that are not inputs to this analysis.",
+  "estimand": "For each UTC date average nonempty cases within each real-mask arm, then available calendar/weather arms equally. Average dates equally and take the square root. Circle masks remain explicit in coverage but do not determine this selection risk. The four-context summary averages the four pool MSEs on the same date before resampling, so spatial contexts are never resampled independently.",
+  "date_sampling": "Draw exactly 1067 UTC-date indices with replacement in each repetition using NumPy default_rng(seed). Use the same indices for every model and pool. Preserve repeated-date multiplicity. No resampling of individual masks, pixels, repeats or RF seeds.",
+  "block_sampling": "Non-circular overlapping moving blocks of 28 consecutive calendar days. Require a sorted, unique, complete daily tuning calendar; reject holes or missing model dates. Draw ceil(1067/28) starts uniformly from 0..1067-28, concatenate contiguous blocks in draw order and truncate to 1067. Use the same draws for every model/pool and retain multiplicity. Reinitialize default_rng(seed) independently for this method. Save starts, full indices and per-date empirical exposure.",
+  "block_limits": "The registered 28-day length is a dependence sensitivity, not an optimized block length or a physical-event definition. Non-circular blocks undersample the beginning/end of the series; quantify exposure and report bootstrap mean separately from the original point estimate. Seasonal and other nonstationarity and dependence longer than 28 days limit nominal interval interpretation. Event and station dependence and individual prediction intervals remain separate.",
+  "contrasts": "Publish every within-cohort unordered pair on each common pool and, where four pools exist, the equal-four-context summary. These include multi-factor descriptive comparisons and do not imply isolation of a causal factor. Compare each RF result against both CAMS baselines. Add every matched 1024-vs-256 refinement pair, new-seed-vs-42 pair, 2048-vs-256/1024 pair and native5-vs-native1 training pair. Generate the catalogue from identities/metadata, never interval values. Keep all contrasts and signs; do not filter to intervals excluding zero.",
+  "intervals": "Two-sided 95 percent percentile intervals (linear 0.025/0.975 quantiles) for RMSE and paired candidate-minus-reference RMSE. Difference samples are computed from the same bootstrap replicate, never by subtracting marginal interval endpoints. Store original-data point estimates and bootstrap means separately, plus unadjusted descriptive zero-exclusion flags. These intervals are not multiplicity-adjusted, do not include retraining uncertainty, and do not determine production selection.",
+  "scope": "Only existing 2017-2019 masked-MAIAC tuning errors. No new fit, calibration/final scientific values, actual-gap AERONET accuracy or all-weather AOD claim. Minimum-five-native evaluation targets, secondary regime/distance metrics, fusion and physical-event/station analyses remain pending.",
+  "method_sources": [
+    "https://bashtage.github.io/arch/bootstrap/generated/arch.bootstrap.MovingBlockBootstrap.html",
+    "https://bashtage.github.io/arch/bootstrap/timeseries-bootstraps.html"
+  ],
+  "production_model_selected": false,
+  "scientific_closure": false
+}

@@ -1,0 +1,26 @@
+{
+  "version": "event_map_cases_v1",
+  "catalogue": "results/rebuild_2026_12_08/physical_event_evaluation_v1",
+  "cost": "results/rebuild_2026_12_08/controlled_cost_v1",
+  "target_source": "results/rebuild_2026_12_06/tuning_preparation_v1",
+  "innovation_source": "results/rebuild_2026_12_07/fusion_innovations_v1",
+  "minimum_native": 1,
+  "cases": [
+    {"date": "2017-02-21", "region": [30, 42, -12, 5], "label": "Iberian and western Mediterranean dust"},
+    {"date": "2018-03-22", "region": [29, 41, 15, 34], "label": "Crete and eastern Mediterranean dust"},
+    {"date": "2019-04-23", "region": [33, 46, 17, 35], "label": "Eastern Mediterranean/Balkan dust"}
+  ],
+  "model_ids": [
+    "rf::n1::direct_derived_with_coordinates::natural",
+    "rf::n1::residual_derived_with_coordinates::natural",
+    "rf::n1::residual_derived_without_coordinates::natural",
+    "fusion::residual_derived_with_coordinates__natural__fusion_L40_a1_t1.75_d0.1",
+    "fusion::residual_derived_without_coordinates__natural__fusion_L40_a1_t1.75_d0.1",
+    "fusion::CAMS__spatial_only_L20_a1_t1.75_d1"
+  ],
+  "method": "Date and display region based on externally described events, not on candidate performance or availability. Regional crops of production-style daily fields with each geometry-present overpass represented by its native-geometry count. Retain available n1 observations exactly; reconstruct only n0 fragments using frozen forests/recipes; do not open held region/station cells. Primary exclusions and no-geometry cells are explicitly blank. No artificial mask for these map cases. Show observed-only partial raw satellite mean separately, alongside geometry-complete product composites, and unblended CAMS on the same geometry support. All maps use identical grid axes and a fixed 0–2 colour scale; retain signed numeric data unmodified. The event cases are illustrative, not selected model evidence or an exhaustive dust catalogue.",
+  "support": "No mask (true gaps); retain full admissible primary-domain spatial support, same nominal platform/date within 30 minutes and own-time CAMS. No support truncation at image bounds. No final or calibration data.",
+  "verification": "Rebuild geometry and targets through the same raw-file unique native ownership pipeline, recheck raw source identities and exact token/grid/target/geometry-count parity on all observed cells in cropped region, geometry vs frozen fragment bitmaps, daily count and observation union. Feature check vs cached same-token sampled predictors. Finite predictions at every geometry-present allowed cell, exact preservation of observed fragments, no renormalization over missing fragments. Save underlying arrays and audit summary.",
+  "production_model_selected": false,
+  "scientific_closure": false
+}

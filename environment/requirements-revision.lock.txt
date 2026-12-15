@@ -1,0 +1,23 @@
+# Core versions observed in phd_aod on 2026-11-30 (Python 3.10.20).
+# A runtime record, not a fully tested portable lockfile.
+# Native ecCodes/HDF/PROJ dependencies are supplied by conda.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+xarray==2025.6.1
+netCDF4==1.7.4
+cfgrib==0.9.15.1
+eccodes==2.47.0
+pyhdf==0.11.7
+pyarrow==25.0.1
+joblib==1.5.3
+threadpoolctl==3.6.0
+pyproj==3.7.1
+global-land-mask==1.0.0
+matplotlib==3.10.9
+seaborn==0.13.2
+PyYAML==6.0.3
+h5py==3.16.0
+dask==2026.7.1
+zarr==2.18.3

@@ -1,0 +1,23 @@
+{
+  "version": "native_target_recheck_v1",
+  "reference_source": "results/rebuild_2026_12_05/overpass_development_v2",
+  "training_source": "results/rebuild_2026_12_05/full_development_v1",
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "dates": "All 75 existing development reference dates. This is a preprocessing consistency and station-support diagnostic, not the model-ranking benchmark.",
+  "maximum_minutes": 30,
+  "radii_km": [5, 10, 25],
+  "minimum_native_support": [1, 5],
+  "geometry_rule": "Apply the frozen best-cosVZA near-time ownership across every orbit in each tile before cropped AOD/QA values are read. Exact tokens and file native coordinates identify measurements; no quality-dependent replacement.",
+  "reference_rule": "Keep original station/platform/nominal clock IDs and reference windows. Do not change a clock to improve agreement. AERONET values are reused only for non-held, primary-domain station references; reserved references remain metadata-only excluded rows.",
+  "native_grid_rule": "Recompute complete native pixels inside station-neighbourhood grid cells from cropped raw HDF. Check geometry/retrieval support for all candidate exact-token cells, and counts/AOD means for all intersecting stored training samples. Native-radius and equal-grid-cell means are different spatial estimands.",
+  "spatial_rule": "Use the frozen primary grid exclusion. Record when the nominal 25 km grid neighbourhood intersects it. Report AERONET metrics separately for complete and boundary-truncated neighbourhoods; the latter are diagnostics, not standard full-radius collocations.",
+  "metrics": "Descriptive development AERONET metrics on available and all-support-common rows, split by original/revised centre geometry and neighbourhood completeness. No model or target winner, no result-based deletion, no inferential superiority claim.",
+  "limitations": [
+    "Reference clocks and 75 dates were already used in development; these are not independent final validation observations.",
+    "The comparison uses nominal clock groups, whereas training rows retain exact tokens. Group-level AERONET metrics do not establish final daily-product accuracy.",
+    "Only training samples intersecting these neighbourhoods are checked against independently cropped native values; the full-record preparation audit covers the remaining stored rows.",
+    "Geometry-absent product policy, final collocation and independent AERONET validation remain open."
+  ],
+  "model_fit_performed": false,
+  "scientific_closure": false
+}

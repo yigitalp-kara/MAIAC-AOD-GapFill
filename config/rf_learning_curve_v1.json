@@ -1,0 +1,21 @@
+{
+  "version": "rf_learning_curve_v1",
+  "protocol": "config/expanded_tuning_protocol_v1.json",
+  "refinement_source": "results/rebuild_2026_12_07/rf_refinement_v1",
+  "seed_confirmation_source": "results/rebuild_2026_12_07/rf_seed_confirmation_v1",
+  "expected_refinement_signature": "616190538a05169e02088d35f1d60bbb4c18253db115476952641ea0aa8d1661",
+  "training_cap": 2048,
+  "reused_training_caps": [256, 1024],
+  "evaluation_cap": 256,
+  "minimum_native": 1,
+  "pools": ["primary"],
+  "seed": 42,
+  "sampling_stage": "final_training",
+  "preparation": "All 5100 eligible development dates, primary geographic pool only. Prepare natural rank prefixes and enriched stratum prefixes from the originally recorded 2048-row final_training quotas. This source quota name does not mean final model selection. Check that every 1024-row refinement selection is preserved; original metadata is never changed.",
+  "weights": "Every nonempty date totals one. Natural and unweighted enriched use 1/n_date; enriched_ipw uses (N_h/n_h)/N_date, restoring the within-date observed population only.",
+  "selection": "After complete audited refinement and seed confirmation, reuse the registered two best refined candidates plus both natural anchors, deduplicated. Choose from refinement, never from favourable seed results. Two to four new primary-pool fits; existing seed-42 256/1024 fits are reused by verified reference.",
+  "evaluation": "The same Stage A primary-pool 1067-day evaluation matrix, 256 sampled targets per case, masks and empty cases. Only the training cap changes. Signed AOD predictions; no clipping. Save matching case/date population checks and a three-column date-MSE learning curve for every candidate.",
+  "runtime": "Prepare in up to four processes while earlier fits run. New fits wait for successful audited seed completion, then use up to four models with eight threads each. Concurrent times and worker-lifetime peak RSS are not isolated production costs.",
+  "reporting": "Show every candidate at all three caps, including adverse or nonmonotonic results. Point differences are exploratory; date/block uncertainty remains separate. No claim of convergence from only three sample caps.",
+  "closure": "This is training-size sensitivity, not production selection. No calibration/final scientific values. Minimum-five-native sensitivity, fusion, AERONET, uncertainty and homogeneity remain separate work."
+}

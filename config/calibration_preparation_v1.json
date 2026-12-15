@@ -1,0 +1,17 @@
+{
+  "version": "calibration_preparation_v1",
+  "phase": "calibration",
+  "years": [2020, 2021],
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "development_reference": "results/rebuild_2026_12_05/full_development_v1",
+  "maximum_minutes": 30,
+  "target_storage": "Same compact unmasked retrieval-valid nominal-token grid-row representation as tuning, outside the frozen primary exclusions. Do not store reserved geographical AOD values. All 731 calendar dates, 703 nonpurged scientific target dates. Calibration only, never fitting or tuning.",
+  "target_sampling": "Deferred registered masks with development scaler and unchanged sampling design.",
+  "weather_sampling": {"max_rows_per_day": 4096, "variables": ["era5_tcc", "era5_u10", "era5_v10", "cams_duaod550"], "rule": "Same target-independent geometry-row sampling as verified tuning preparation."},
+  "source_policy": "Frozen raw source catalogue, inventory preflight and identical native ownership/QA/feature logic as tuning.",
+  "purge_policy": "28 boundary-purge dates keep geometry/weather for audit, no scientific evaluation target.",
+  "fragment_support": "Same per-token bitmaps and daily union/flags as tuning; geometry source only, never substitute union for timed support.",
+  "validation_protocol": "config/postfreeze_validation_protocol_v1.json",
+  "model_fit_performed": false,
+  "scientific_closure": false
+}

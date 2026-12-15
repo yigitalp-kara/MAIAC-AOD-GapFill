@@ -1,0 +1,126 @@
+{
+  "version": "full_record_calendar_design_v1",
+  "created_utc": "2026-12-05T12:45:21.907077+00:00",
+  "seed": 20261205,
+  "phase_years": {
+    "development": [
+      2003,
+      2016
+    ],
+    "tuning": [
+      2017,
+      2019
+    ],
+    "calibration": [
+      2020,
+      2021
+    ],
+    "final_test": [
+      2022,
+      2025
+    ]
+  },
+  "spatial_holdout": {
+    "lat_min": 25.0,
+    "lat_max": 35.0,
+    "lon_min": 20.0,
+    "lon_max": 35.0,
+    "buffer_km": 100.0
+  },
+  "source_header_audit": "results/rebuild_2026_11_30/time_alignment/full_orbit_audit_v1",
+  "aeronet_root": "data/AERONET_V3_L2",
+  "calendar": "Every date from 2003-01-01 through 2025-12-31 is retained and assigned a phase. Missing sources never delete a date.",
+  "boundary_purge_days_each_side": 14,
+  "purge_policy": "Every date remains in processing/production calendar. Exclude 14 dates on each side of the three phase boundaries from fit, selection, calibration and confirmatory metrics to reduce cross-boundary event dependence; optional descriptive results are separately flagged. No arbitrary sample of calendar dates.",
+  "source_policy": "Use the completed header audit selection: latest processing timestamp per tile/day; prefer original root on identical timestamps. Revalidate the complete original+recovery filename/size/mtime inventory before reuse. Science arrays are not opened by this planning stage.",
+  "sampling": {
+    "unit": "Eligible nominal-token grid-fragment row; not native pixel, area, station or independent event",
+    "natural_daily_reservoir_max": 8192,
+    "nested_stage_caps_per_day": {
+      "screening": 256,
+      "tuning_refinement": 1024,
+      "final_training": 2048
+    },
+    "inclusion_probability": "min(cap,N)/N for each date after applicable geographic/station exclusions. Exact eligible population N and selected n stored.",
+    "inverse_probability_weight": "N/n; weights restore retrieval-valid row population, not missing AOD or full-weather distribution.",
+    "nesting": "One stable seeded random order per date/eligible pool. Smaller natural samples are prefixes. Every nonempty eligible day contributes.",
+    "enrichment": "A separately registered matched-budget enriched and inverse-weighted arm is still required before E05 fits; this calendar freezes natural sampling only.",
+    "storage": "Stream raw days; persist sampled rows, geometry/missingness maps and source manifests. Do not persist full 42-feature domain tables for 8401 days.",
+    "spatial_support_sensitivity": "Preserve observed_native_pixels, geometry_native_pixels and availability fraction. Compare minimum-native-support 1 versus 5 in a predeclared E05 sensitivity; keep evaluation population differences explicit."
+  },
+  "spatial_folds": {
+    "validation_bands": [
+      {
+        "id": "west",
+        "lon_min": -30,
+        "lon_max": 0
+      },
+      {
+        "id": "central",
+        "lon_min": 0,
+        "lon_max": 35
+      },
+      {
+        "id": "east",
+        "lon_min": 35,
+        "lon_max": 70
+      }
+    ],
+    "latitude": [
+      10,
+      50
+    ],
+    "buffer_km": 100,
+    "fit_policy": "For each spatial-generalization fit, exclude the entire held band plus spherical 100 km buffer across all development dates, as well as outer region and held station neighbourhoods. Validation uses tuning dates inside the band, not its buffer.",
+    "primary_temporal_fit": "Fit on development only; evaluate each entire 2017, 2018 and 2019 year separately and pooled after boundary purges. No tuning date enters this fit.",
+    "outer_holdout": "The original rectangle plus 100 km buffer stays excluded from every fit; outer-region scientific targets remain unopened until the frozen-model evaluation stage."
+  },
+  "station_holdout": {
+    "metadata_columns": [
+      "AERONET_Site",
+      "Site_Latitude(Degrees)",
+      "Site_Longitude(Degrees)"
+    ],
+    "cluster_distance_km": 50,
+    "holdout_hash_modulus": 5,
+    "holdout_hash_remainder": 0,
+    "training_exclusion_radius_km": 50,
+    "rule": "Join site identities if any recorded coordinates are within 50 km; all locations of a site share the component. Hash the sorted component site names with the frozen seed; reserve hash remainder 0 of 5. Use all coordinate variants for exclusions, not a first-location shortcut.",
+    "scope": "Metadata from all years may be read; no AOD, quality, measurement time or other scientific columns are decoded. Historical analysis of some sites is acknowledged; this is prospective exclusion from rebuilt model fitting and selection.",
+    "independence": "Held clusters and their 50 km neighbourhoods are excluded from model fitting, tuning scores used for selection and interval calibration. Their withheld-period scores are evaluated after freezing. All other sites remain temporal-validation candidates."
+  },
+  "real_mask_sequences": {
+    "block_days": 28,
+    "calendar_donors_per_block": 3,
+    "weather_candidates_per_block": 12,
+    "donor_season_distance_days": 28,
+    "different_start_year": true,
+    "donor_phase": "Same phase, entirely within its nonpurged dates. Donor and target sequences cannot overlap. No replacement by a better-looking overlap or AOD score.",
+    "mapping": "Map every target offset to the same donor offset to preserve chronology. Retain partial last blocks and empty observed intersections with flags.",
+    "weather_alternative": "Before evaluation, choose from the frozen candidate list by development-scaled ERA5 cloud/u10/v10 and CAMS dust summaries at geometry-defined overpasses, without MAIAC target magnitudes. Matching implementation and standardisation artifacts remain pending.",
+    "support": "Remove the complete transferred spatial mask from every same-date fragment before uniform target sampling or fitting innovation fields. Distance uses retained observations within the actual declared temporal window, not pooled daily distance by default."
+  },
+  "circular_masks": {
+    "radii_km": [
+      10,
+      50,
+      100,
+      200,
+      400
+    ],
+    "repeats": 5,
+    "centre_distribution": "Uniform 0.05-degree domain grid cell, from stable date/repeat seed; same centre across radii; does not consult geometry, QA or AOD. Empty/outside-observation cases retained.",
+    "max_targets_per_case": 2000,
+    "inclusion_weight": "Number of eligible withheld rows divided by sampled rows, conditional on frozen mask; archive all masks and seeds."
+  },
+  "event_policy": "Calendar blocks preserve multi-day sequences and phase purges reduce local boundary sharing; blocks are not claimed to be independent dust events. Independently sourced extreme-event catalogue and leave-event-out analyses remain E10 work and must be frozen before their evaluation.",
+  "claims": [
+    "This freezes the calendar, natural sampling, station/region exclusions and calendar masks, not all RF/fusion hyperparameters.",
+    "No RF fit, AERONET scientific values or calibration/final-test science arrays are accessed by the planner.",
+    "Calendar dates and station metadata do not make historically used final years pristine unseen data.",
+    "G1 remains open until geometry/pass audit, weather-mask implementation and complete model tuning/selection specification are verified."
+  ],
+  "scientific_closure": false,
+  "grid_support_margin_km": 4.0,
+  "grid_support_margin_reason": "Conservative maximum half diagonal of a 0.05-degree cell in this ROI, added to geographic/station exclusion buffers so a retained cell footprint does not cross the declared buffer."
+}

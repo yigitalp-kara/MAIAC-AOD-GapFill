@@ -1,0 +1,14 @@
+{
+  "version": "fusion_gate_inputs_v1",
+  "numerical_contract": "config/fusion_numerics_v1.json",
+  "rf_source": "results/rebuild_2026_12_07/rf_refinement_v1",
+  "evaluation_source": "results/rebuild_2026_12_06/rf_stage_a_v1",
+  "scope": "Extract ddof=0 tree dispersion from the existing registered fusion backgrounds on all common n1 tuning targets. No refit, no best-seed selection, no gate/fusion scoring. Verify the tree mean against every cached prediction.",
+  "batch_rows": 16384,
+  "default_workers": 4,
+  "default_tree_threads": 4,
+  "training_cap": 1024,
+  "seed": 42,
+  "calibration_or_final_values_opened": false,
+  "production_model_selected": false
+}

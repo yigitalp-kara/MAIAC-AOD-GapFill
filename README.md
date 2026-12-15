@@ -1,0 +1,49 @@
+# Daily MAIAC AOD reconstruction with RF and spatial fusion
+
+This repository contains the experiment and production code for daily 550 nm aerosol optical depth (AOD) reconstruction on a 0.05° grid from 10° to 50° N and 30° W to 70° E. The analysis uses 2003–2025 MODIS Terra/Aqua MAIAC retrievals, CAMS EAC4 and ERA5 predictors aligned to nominal overpass times, and AERONET Version 3 Level 2.0 observations for ground comparison.
+
+## Workflow
+
+| Step | Purpose | Output |
+| --- | --- | --- |
+| [01. Prepare inputs](docs/01-prepare-inputs.md) | Inventory MAIAC, index CAMS and ERA5, and align predictor times | Orbit metadata, GRIB indices and development features |
+| [02. Build the benchmark](docs/02-build-benchmark.md) | Assign dates and geographic holdouts, build development samples, and transfer real gaps | Audited phase calendars, masks, target samples and retained-support distances |
+| [03. Compare models](docs/03-compare-models.md) | Fit RF variants, evaluate spatial fusion and measure candidate cost | 284 RF fits, 900 spatial recipes, paired comparisons and the selected model specification |
+| [04. Calibrate and test](docs/04-calibrate-and-test.md) | Calibrate intervals and evaluate six prespecified models on held-out dates | Satellite and AERONET error tables, interval diagnostics and event results |
+| [05. Produce the daily archive](docs/05-produce-archive.md) | Apply the selected RF and fusion settings and write the daily grids | NetCDF files with orbit layers, full-domain AOD and source flags |
+| [06. Recreate the figures](docs/06-recreate-figures.md) | Analyse outputs and recreate the experiment atlas | Taylor diagrams, candidate rankings, feature importance, maps and robustness figures |
+
+The temporal split is development (2003–2016), tuning (2017–2019), calibration (2020–2021) and independent test (2022–2025). Boundary dates are reserved where needed for donor-window isolation. Geographic and station holdouts are tracked separately from the temporal split.
+
+## Set up and test
+
+Run commands from the repository root. The study used Python 3.10 on Linux. The [recorded Conda environment](environment/environment-observed.yml) and [Linux package list](environment/conda-linux-64-explicit.txt) preserve the study's dependency versions.
+
+```sh
+conda env create -n aod-rf-sf -f environment/environment-observed.yml
+conda activate aod-rf-sf
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+The unit tests use synthetic fixtures. Integration checks that require generated study plans are skipped when the plans are absent. The research stages require the external archives and generated upstream manifests documented below. Several runners check input identities, code hashes and completion audits. Use a fresh run directory for changed inputs and regenerate the corresponding manifests in stage order.
+
+| Directory | Contents |
+| --- | --- |
+| [scripts/](scripts/) | Workflow entry points, independent checks and scientific plots |
+| [src/revision/](src/revision/) | Timing, gridding, masks, model fits, fusion, calibration and scoring |
+| [config/](config/) | Experiment design, predictor definitions, seeds and archive layout |
+| [tests/](tests/) | Unit checks and study integration-check entry points |
+| [environment/](environment/) | Dependency records for the research environment |
+
+This code repository includes the study configurations. Input archives, benchmark bitmaps, fitted models, daily NetCDF files and generated figure tables are external dependencies. The workflow pages identify the expected input and output paths. A full multi-year rerun requires registering the data on the machine that will execute it.
+
+## Data attribution
+
+- MODIS Terra/Aqua MAIAC MCD19A2 Collection 6.1, NASA LP DAAC. [Product record and citation](https://doi.org/10.5067/MODIS/MCD19A2.061)
+- CAMS global reanalysis EAC4, Copernicus Atmosphere Monitoring Service. [Dataset and citation](https://doi.org/10.24381/d58bbf47)
+- ERA5 hourly data on single levels, Copernicus Climate Change Service. [Dataset and citation](https://doi.org/10.24381/cds.adbb2d47)
+- AERONET Version 3 Level 2.0, NASA and the participating station teams. [Data usage and acknowledgements](https://aeronet.gsfc.nasa.gov/data_usage.html)
+
+Generated using Copernicus Climate Change Service and Copernicus Atmosphere Monitoring Service information. Neither the European Commission nor ECMWF is responsible for any use of this information.
+
+[Türkçe çalışma akışı](README.tr.md)

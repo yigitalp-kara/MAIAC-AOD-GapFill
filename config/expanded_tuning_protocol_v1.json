@@ -1,0 +1,478 @@
+{
+  "version": "expanded_tuning_protocol_v1",
+  "created_utc": "2026-12-06T18:21:43.524734+00:00",
+  "status": "Registered before new model scores; execution remains gated by verified inputs and an integrated runner. This is a prospective post-development protocol, not a retrospective preregistration.",
+  "phase_years": {
+    "development": [
+      2003,
+      2016
+    ],
+    "tuning": [
+      2017,
+      2019
+    ],
+    "calibration": [
+      2020,
+      2021
+    ],
+    "final_test": [
+      2022,
+      2025
+    ]
+  },
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "development_source": "results/rebuild_2026_12_05/full_development_v1",
+  "tuning_source": "results/rebuild_2026_12_06/tuning_preparation_v1",
+  "tuning_masks": "results/rebuild_2026_12_06/benchmark_masks_tuning_v1",
+  "claims": {
+    "primary_task": "Reconstruct retrieval-valid MAIAC orbit-grid AOD hidden by registered masks. Performance is conditional on observable targets, not proof of real all-weather AOD accuracy.",
+    "daily_task": "Daily geometry-weighted overpass AOD after all required fragments are reconstructed; not a 24-hour mean. Evaluate independently at matched temporal support.",
+    "external_task": "Accuracy against AERONET is a separate estimand. Report its ranking even if it disagrees with masked MAIAC ranking.",
+    "winner": "None selected. CAMS or simpler methods may win; retain negative and null results.",
+    "timing": "Direct overpass-aligned inputs only; no 12 UTC versus overpass model comparison."
+  },
+  "evaluation_sampling": {
+    "minimum_native_primary": 1,
+    "minimum_native_sensitivity": 5,
+    "nested_caps_per_case": [
+      256,
+      1024
+    ],
+    "population": "All eligible observed token/grid rows after the full spatial mask and primary geographic exclusion. Each min-native population is separate.",
+    "seed": 20261206,
+    "same_sample_all_models": true,
+    "empty_cases": "Keep explicit N=0,n=0; do not move centres or replace dates. Report coverage and omit undefined risk terms with counts.",
+    "geography": "Primary temporal evaluation plus west/central/east held-band evaluations. For each held-band fit, its full band and buffer are absent from all development targets and contemporaneous fusion support. Score targets in the band core outside primary exclusions.",
+    "temporal_support_minutes": [
+      0,
+      10,
+      30
+    ],
+    "primary_temporal_support_minutes": 30,
+    "support": "Same platform/date only. Full spatial mask removed from every fragment. Every innovation uses its own nominal overpass predictors. No-support distance remains infinity.",
+    "distances_km": [
+      0,
+      10,
+      50,
+      100,
+      200,
+      400
+    ],
+    "upper_tail": "Keep >400 km and no support separately; circle radius is not nearest-support distance.",
+    "daily_reporting": "Fragment RMSE is not daily-product RMSE. Complete-reference daily rows and available partial diagnostics have separate populations and counts."
+  },
+  "training_sampling": {
+    "daily_caps": {
+      "screening": 256,
+      "refinement": 1024,
+      "learning_curve": 2048
+    },
+    "all_eligible_dates": true,
+    "arms": [
+      "natural",
+      "enriched",
+      "enriched_ipw"
+    ],
+    "matched_budget": true,
+    "weights": "Each nonempty training date contributes equal total weight. Natural and unweighted-enriched rows have weight 1/n_date; enriched_ipw rows have (N_h/n_h)/N_date. Rescale all weights by a single common constant if needed by the library. These restore the within-date observed distribution, not unobserved AOD or global area weighting.",
+    "natural_note": "Stored N/n weights and populations remain unchanged. Dividing by N_date declares equal-date rather than all-row pooled training risk; report both populations explicitly.",
+    "normalisation": "Direct and residual targets use exactly the same selected rows/weights/features; residual target = MAIAC minus contemporaneous CAMS. No target clipping before fitting.",
+    "predictions": "Report signed predictions as primary statistical outputs; zero-floor sensitivity separate. Any released clipping policy is frozen with the model and its scores; never silently replace values."
+  },
+  "feature_sets": {
+    "raw_with_coordinates": [
+      "cams_aod469",
+      "cams_aod550",
+      "cams_aod865",
+      "cams_bcaod550",
+      "cams_duaod550",
+      "cams_omaod550",
+      "cams_ssaod550",
+      "cams_suaod550",
+      "cams_pm1",
+      "cams_pm2p5",
+      "cams_pm10",
+      "era5_u10",
+      "era5_v10",
+      "era5_d2m",
+      "era5_t2m",
+      "era5_msl",
+      "era5_i10fg",
+      "era5_avg_tprate",
+      "era5_ishf",
+      "era5_tcc",
+      "era5_swvl1",
+      "era5_cvl",
+      "era5_bld",
+      "era5_blh",
+      "era5_zust",
+      "lat",
+      "lon",
+      "is_land"
+    ],
+    "raw_without_coordinates": [
+      "cams_aod469",
+      "cams_aod550",
+      "cams_aod865",
+      "cams_bcaod550",
+      "cams_duaod550",
+      "cams_omaod550",
+      "cams_ssaod550",
+      "cams_suaod550",
+      "cams_pm1",
+      "cams_pm2p5",
+      "cams_pm10",
+      "era5_u10",
+      "era5_v10",
+      "era5_d2m",
+      "era5_t2m",
+      "era5_msl",
+      "era5_i10fg",
+      "era5_avg_tprate",
+      "era5_ishf",
+      "era5_tcc",
+      "era5_swvl1",
+      "era5_cvl",
+      "era5_bld",
+      "era5_blh",
+      "era5_zust",
+      "is_land"
+    ],
+    "derived_with_coordinates": [
+      "cams_aod469",
+      "cams_aod550",
+      "cams_aod865",
+      "cams_bcaod550",
+      "cams_duaod550",
+      "cams_omaod550",
+      "cams_ssaod550",
+      "cams_suaod550",
+      "cams_pm1",
+      "cams_pm2p5",
+      "cams_pm10",
+      "era5_u10",
+      "era5_v10",
+      "era5_d2m",
+      "era5_t2m",
+      "era5_msl",
+      "era5_i10fg",
+      "era5_avg_tprate",
+      "era5_ishf",
+      "era5_tcc",
+      "era5_swvl1",
+      "era5_cvl",
+      "era5_bld",
+      "era5_blh",
+      "era5_zust",
+      "derived_dust_fraction",
+      "derived_bc_fraction",
+      "derived_om_fraction",
+      "derived_su_fraction",
+      "derived_ss_fraction",
+      "derived_angstrom_469_865",
+      "derived_pm1_pm2p5_ratio",
+      "derived_pm2p5_pm10_ratio",
+      "derived_wind_speed_10m",
+      "derived_wind_dir_10m",
+      "derived_dewpoint_dep",
+      "derived_log_precip",
+      "derived_sin_doy",
+      "derived_cos_doy",
+      "lat",
+      "lon",
+      "is_land"
+    ],
+    "derived_without_coordinates": [
+      "cams_aod469",
+      "cams_aod550",
+      "cams_aod865",
+      "cams_bcaod550",
+      "cams_duaod550",
+      "cams_omaod550",
+      "cams_ssaod550",
+      "cams_suaod550",
+      "cams_pm1",
+      "cams_pm2p5",
+      "cams_pm10",
+      "era5_u10",
+      "era5_v10",
+      "era5_d2m",
+      "era5_t2m",
+      "era5_msl",
+      "era5_i10fg",
+      "era5_avg_tprate",
+      "era5_ishf",
+      "era5_tcc",
+      "era5_swvl1",
+      "era5_cvl",
+      "era5_bld",
+      "era5_blh",
+      "era5_zust",
+      "derived_dust_fraction",
+      "derived_bc_fraction",
+      "derived_om_fraction",
+      "derived_su_fraction",
+      "derived_ss_fraction",
+      "derived_angstrom_469_865",
+      "derived_pm1_pm2p5_ratio",
+      "derived_pm2p5_pm10_ratio",
+      "derived_wind_speed_10m",
+      "derived_wind_dir_10m",
+      "derived_dewpoint_dep",
+      "derived_log_precip",
+      "derived_sin_doy",
+      "derived_cos_doy",
+      "is_land"
+    ],
+    "pilot15_historical": [
+      "lat",
+      "lon",
+      "is_land",
+      "cams_duaod550",
+      "cams_omaod550",
+      "cams_ssaod550",
+      "cams_suaod550",
+      "cams_pm10",
+      "cams_pm2p5",
+      "era5_u10",
+      "era5_v10",
+      "era5_d2m",
+      "era5_t2m",
+      "era5_msl",
+      "era5_blh"
+    ],
+    "pilot16_residual_historical": [
+      "lat",
+      "lon",
+      "is_land",
+      "cams_duaod550",
+      "cams_omaod550",
+      "cams_ssaod550",
+      "cams_suaod550",
+      "cams_pm10",
+      "cams_pm2p5",
+      "era5_u10",
+      "era5_v10",
+      "era5_d2m",
+      "era5_t2m",
+      "era5_msl",
+      "era5_blh",
+      "cams_aod550"
+    ]
+  },
+  "rf_search": {
+    "settings": [
+      {
+        "id": "legacy",
+        "n_estimators": 30,
+        "max_depth": 15,
+        "min_samples_leaf": 1,
+        "max_samples": 0.25,
+        "max_features": 1.0,
+        "bootstrap": true
+      },
+      {
+        "id": "reference",
+        "n_estimators": 100,
+        "max_depth": 15,
+        "min_samples_leaf": 5,
+        "max_samples": 0.25,
+        "max_features": 1.0,
+        "bootstrap": true
+      },
+      {
+        "id": "trees30",
+        "n_estimators": 30,
+        "max_depth": 15,
+        "min_samples_leaf": 5,
+        "max_samples": 0.25,
+        "max_features": 1.0,
+        "bootstrap": true
+      },
+      {
+        "id": "trees300",
+        "n_estimators": 300,
+        "max_depth": 15,
+        "min_samples_leaf": 5,
+        "max_samples": 0.25,
+        "max_features": 1.0,
+        "bootstrap": true
+      },
+      {
+        "id": "depth30",
+        "n_estimators": 100,
+        "max_depth": 30,
+        "min_samples_leaf": 5,
+        "max_samples": 0.25,
+        "max_features": 1.0,
+        "bootstrap": true
+      },
+      {
+        "id": "unlimited_depth",
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "max_samples": 0.25,
+        "max_features": 1.0,
+        "bootstrap": true
+      },
+      {
+        "id": "leaf1",
+        "n_estimators": 100,
+        "max_depth": 15,
+        "min_samples_leaf": 1,
+        "max_samples": 0.25,
+        "max_features": 1.0,
+        "bootstrap": true
+      },
+      {
+        "id": "leaf20",
+        "n_estimators": 100,
+        "max_depth": 15,
+        "min_samples_leaf": 20,
+        "max_samples": 0.25,
+        "max_features": 1.0,
+        "bootstrap": true
+      },
+      {
+        "id": "full_bootstrap",
+        "n_estimators": 100,
+        "max_depth": 15,
+        "min_samples_leaf": 5,
+        "max_samples": 1.0,
+        "max_features": 1.0,
+        "bootstrap": true
+      },
+      {
+        "id": "half_features",
+        "n_estimators": 100,
+        "max_depth": 15,
+        "min_samples_leaf": 5,
+        "max_samples": 0.25,
+        "max_features": 0.5,
+        "bootstrap": true
+      }
+    ],
+    "seed_screening": 42,
+    "confirmation_seeds": [
+      42,
+      1729,
+      20261206
+    ],
+    "anchors": [
+      "direct_derived_with_coordinates",
+      "residual_derived_without_coordinates"
+    ],
+    "search_design": "Balanced one-factor changes around reference plus legacy; not a full Cartesian search. Test all ten settings for both anchors on all four geographic pools at 256 rows/day. No early stopping based on favourable strata.",
+    "common_setting_selection": "Minimise the mean of the eight anchor-by-pool balanced real-mask MSE values; tie within floating tolerance resolved by fewer trees, shallower depth, larger leaf, then setting id. This selects a shared reference for the feature/sampling factorial; not a production model.",
+    "factorial_screening": "Direct/residual x coordinates on/off x raw/derived x three sampling arms, each at the common RF setting on four geographic pools and 256 rows/day: 96 fits.",
+    "refinement": "For each of eight feature/target architectures retain natural plus the better non-natural arm by balanced real-mask MSE, then run 1024 rows/day in all four pools. Preserve both non-natural results from screening. Seed confirmation uses the two best refined candidates and both anchors, deduplicated.",
+    "learning_curve": "Run natural anchors and the two best refined candidates at 256/1024/2048 per day on the primary pool, with unchanged evaluation samples. Minimum-five-native training sensitivity uses both natural anchors on all four pools.",
+    "failure_policy": "Resource or fit failures are reported with parameters; do not replace with an unrecorded smaller tree/sample setting. Hardware concurrency changes may be made without changing scientific settings.",
+    "screening_fit_budget": 176
+  },
+  "baselines": {
+    "CAMS": "Contemporaneous raw CAMS AOD550.",
+    "CAMS_bias": "One additive residual offset learned on the same natural development pool and equal-date weights; fixed for tuning.",
+    "spatial": "Same-time isotropic Gaussian interpolation of retained MAIAC with CAMS fallback at zero support. Tune the same registered spatial parameter family; do not call a residual RF plus OI a pure spatial baseline."
+  },
+  "fusion": {
+    "base_models": "Both coordinate-aware and coordinate-free residual derived anchors, plus the two best refined backgrounds, deduplicated; reuse identical cached RF predictions.",
+    "ablation": [
+      "background_only",
+      "gate_only",
+      "fusion_only",
+      "gate_and_fusion"
+    ],
+    "innovation": "Primary historical-comparable branch: retained MAIAC minus its own overpass CAMS. Add smoothed innovation to target-time CAMS, then blend with the RF background using the stated support weight.",
+    "isotropic_L_km": [
+      20,
+      40,
+      80,
+      120
+    ],
+    "taper_start_L_multipliers": [
+      1.0
+    ],
+    "taper_end_L_multipliers": [
+      1.25,
+      1.75
+    ],
+    "density_constants": [
+      0.1,
+      0.35,
+      1.0
+    ],
+    "truncate_L": 3.0,
+    "gate_tree_sd_thresholds": [
+      0.2,
+      0.45,
+      0.8
+    ],
+    "metric_geometry": "True physical distances; never a fixed degrees-to-km conversion for both latitude and longitude.",
+    "anisotropy": {
+      "aspect_ratios": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "wind": "ERA5 10 m u/v at target nominal overpass; surface-wind proxy, not a measured dust-layer transport direction.",
+      "axes": "Parallel and perpendicular lengths L*sqrt(aspect) and L/sqrt(aspect), preserving kernel area.",
+      "calm_speed_m_s": 1.0,
+      "calm_policy": "Use isotropic kernel; record fallback count.",
+      "interpretation": "Empirical directional sensitivity, no claim that near-surface wind represents elevated plumes. Validate against isotropic and no-fusion baselines."
+    },
+    "registration_limit": "Kernel normalization, duplicate spatial-support reduction, confidence arithmetic and wind/missing-support implementation must be recorded and independently verified before any fusion scores are inspected. No claim that existing degree-Gaussian code implements this registered experiment."
+  },
+  "metrics": {
+    "primary_selection": "For each date and real-mask arm (calendar/weather), average sampled squared error within each nonempty case, average donor cases within arm, average available arms equally, then average dates equally; RMSE is the square root. Report missing arms/dates. Circles are stress diagnostics, not 25/31 of the selection weight.",
+    "spatial_selection": "Mean balanced MSE across primary and three held-band contexts, each with weight 1/4; report all components, years and seasons separately.",
+    "secondary": [
+      "MAE",
+      "bias",
+      "Pearson r",
+      "R2=1-SSE/SST",
+      "pooled IPW RMSE",
+      "low/high AOD",
+      "gap distance",
+      "QA/cloud/view/surface strata",
+      "daily complete-reference metrics"
+    ],
+    "aod_bins": [
+      0.2,
+      0.5,
+      0.8,
+      1.0,
+      1.5
+    ],
+    "aeronet": "Report all, <=0.2, >0.8, >1.5 plus bins, with unique dates/stations/events. Raw MAIAC presence is not an inclusion requirement for the actual-gap cohort.",
+    "comparability": "Pairwise common-target errors plus model-available errors and missing-prediction counts. A candidate may not improve its score by dropping difficult predictions; production-eligible candidates require finite outputs on all targets with available input geometry."
+  },
+  "selection_rule": {
+    "before_selection": "No selected production model until tuning actual-gap AERONET, structural metrics, runtime/memory and learning-curve outputs exist; require an independently defined event catalogue before event claims.",
+    "baseline": "Rank every candidate including CAMS, bias correction and spatial-only on the registered reconstruction estimand. Report AERONET ranking separately; do not silently trade one for another.",
+    "complexity_increment": "A gate/fusion addition is justified only if paired date-bootstrap upper CI for candidate-minus-its-background RMSE is below zero AND absolute RMSE reduction >=0.005 AND relative reduction >=0.01. These are declared study decision thresholds, not universal physical accuracy standards or power guarantees.",
+    "low_aod_guard": "On tuning AERONET actual-gap samples <=0.2, require the one-sided 95% date-cluster upper bound for candidate-minus-CAMS RMSE <=0.005. Report uncertainty and sample size. If evidence is insufficient or all additions fail, do not select a generally superior reconstruction; retain the baseline and task-specific rankings.",
+    "close_candidates": "Among candidates whose balanced reconstruction RMSE is within 0.005 of the lowest eligible score, prefer measured lower inference time on identical cases, then lower peak memory, then fewer components, then lexical id. Publish the full Pareto table and paired intervals.",
+    "structure": "Report physical-distance variograms and gradient distributions against raw MAIAC on common supports, same-event same-scale maps, and compare errors separately. Smoothness alone cannot override the quantitative rule.",
+    "uncertain_winner": "An empirical minimum is not proof of superiority. Report ties/uncertainty; retain adverse results and never retune from calibration/final scores."
+  },
+  "statistics": {
+    "date_bootstrap_repetitions": 5000,
+    "seed": 20261206,
+    "cluster": "UTC date with all same-date masks/repeats/platforms kept together; preserve draw multiplicity and metric weighting.",
+    "dependence_sensitivity": "28-day moving-block resampling plus physical-event and station-cluster analyses; donor blocks are not physical events.",
+    "multiplicity": "Screening/tuning comparisons are exploratory. Freeze named final paired contrasts and event catalogue before final evaluation; report all tested candidates, no selective significant contrasts."
+  },
+  "execution_guards": [
+    "Complete audited tuning source and masks",
+    "Full mask excluded before sampling/innovation assembly",
+    "No raw final/calibration scientific values in selection",
+    "Frozen final numerical fusion implementation contract before fusion scoring",
+    "Independent actual-gap AERONET and event cohorts before production selection",
+    "Same model bundle and field definitions in benchmark/AERONET/production"
+  ],
+  "model_fit_performed": false,
+  "G1_closed": false,
+  "scientific_closure": false
+}

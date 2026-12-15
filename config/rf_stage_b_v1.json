@@ -1,0 +1,23 @@
+{
+  "version": "rf_stage_b_v1",
+  "protocol": "config/expanded_tuning_protocol_v1.json",
+  "stage_a_source": "results/rebuild_2026_12_06/rf_stage_a_v1",
+  "development_source": "results/rebuild_2026_12_05/full_development_v1",
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "training_cap": 256,
+  "evaluation_cap": 256,
+  "minimum_native": 1,
+  "pools": ["primary", "west", "central", "east"],
+  "sampling_arms": ["natural", "enriched", "enriched_ipw"],
+  "feature_sets": ["raw_with_coordinates", "raw_without_coordinates", "derived_with_coordinates", "derived_without_coordinates"],
+  "target_definitions": ["direct", "residual"],
+  "fit_budget": 96,
+  "selection": "Use the audited stage A common setting unchanged for all 96 fits. Report all 24 candidates and all four contexts. For each of eight architectures retain natural plus the lower mean-four-context-MSE non-natural arm for later refinement; exact ties use lexical sampling-arm order. No production selection.",
+  "enrichment": "Use existing per-date/per-pool stratum reservoirs and recorded screening quotas, checked against their original design. Order by stratum then stored random rank. Enriched and enriched_ipw have identical rows and differ only in weights. Match natural total sample size per date.",
+  "weights": "Natural and enriched: 1/n_date. Enriched_ipw: (N_h/n_h)/N_date, with every nonempty stratum represented; each nonempty date sums to one. These restore the within-date observed distribution only.",
+  "target_arithmetic": "Float64 MAIAC and contemporaneous CAMS promoted from recorded float32 inputs. Residual target is their difference; residual predictions add target-time CAMS. Preserve signed predictions.",
+  "evaluation": "Reuse the byte-verified stage A evaluation matrices, all cases including empty cases, links and distance diagnostics. Evaluation targets are identical for every sampling arm and architecture.",
+  "reproducibility": "Refit all 96 models. The eight natural anchor fits must reproduce the selected-setting stage A predictions within rtol=1e-12, atol=1e-12.",
+  "runtime": "Four simultaneous fits with eight threads each. Concurrent timings are not isolated production throughput; worker-lifetime peak RSS is not isolated model memory.",
+  "closure": "Exploratory tuning factorial only. Calibration/final scientific values remain unopened; no production model or scientific reviewer closure."
+}

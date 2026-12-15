@@ -1,0 +1,34 @@
+{
+  "version": "postfreeze_validation_protocol_v1",
+  "phase_order": "Model frozen from 2017-2019 tuning. Only 2020-2021 calibration scientific inputs may be prepared/scored now. No 2022-2025 scientific arrays, targets, references or scores may be processed until a calibrated-interval manifest is frozen. Neither phase may change the chosen forest, training data, recipe, predictor features, signed/clipping policy, support threshold or parameters.",
+  "frozen_model": "results/rebuild_2026_12_08/frozen_model_v1/frozen_model.json",
+  "frozen_model_signature": "1008ebdfa858d3698dfb18d08fe01fff95d236c0c8234b9627ba6d94379ee52a",
+  "calendar": "results/rebuild_2026_12_05/full_record_design_v2",
+  "calibration_years": [2020, 2021],
+  "final_years": [2022, 2025],
+  "calibration_masked_maiac": "Reuse the exact registered donor/circle/mask/sampling scheme and primary spatial exclusions, with development-fitted weather scaler. Use all 703 nonpurged calibration dates; 31 planned cases per date including six real-mask cases and 25 circles. Primary calibration uses real donor masks only, uniform per-case cap 256. Circle masks report stress transfer only. Complete full-mask support removal before scoring. Each date equal total weight, each present real arm equal, cases and sampled targets equal within their hierarchy. No calibration-selected model or hyperparameters. Native >=5 sensitivity is descriptive, not used to reselect the model or main intervals.",
+  "calibration_aeronet": "AERONET V3 L2.0, actual satellite gaps on overpass fragments outside primary holdouts, same exact-token nominal overpass match (+/-30 minutes, >=2 valid AERONET measurements) and same single-cell reference. Preserve reference and sample eligibility rules and signed values. Equal date/site/fragment weights. Also calibrate a separate daily ground-reference interval for complete-reference, source-complete location-days with at least one actual missing fragment, preserving the geometry-weighted raw/fill daily estimand. These ground-reference intervals target matching AERONET resolution/support and are not atmospheric truth at cloud-obscured locations.",
+  "intervals": {
+    "method": "Fixed symmetric empirical residual-quantile intervals centred on frozen signed prediction: [prediction-q, prediction+q]. q is the first weighted empirical absolute error quantile with cumulative mass >= nominal 0.90 or 0.95. No floor or clipping of limits for primary coverage analysis. Primary MAIAC, fragment ground-reference, daily ground-reference distributions are fitted separately. No claim of distribution-free conformal validity because of spatiotemporal dependence and missingness/representativeness.",
+    "levels": [0.90, 0.95],
+    "fragment_strata": {
+      "prediction_aod_upper_inclusive": [0.2, 0.5, 0.8, 1.5],
+      "nearest_retained_km_upper_inclusive": [10, 25, 100],
+      "no_support": "Separate positive-infinity category. Never use target truth AOD to choose interval width. Finite >100 and no support distinct; raw retained observations are not assigned a reconstructed-target interval."
+    },
+    "daily_strata": {"prediction_aod_upper_inclusive": [0.2, 0.5, 0.8, 1.5], "missing_geometry_fraction_upper_inclusive": [0.25, 0.5, 0.75]},
+    "minimum_calibration_memberships": 200,
+    "minimum_calibration_dates": 30,
+    "fallback": "Use intersection of prediction AOD and support/missing-fraction bins if >=200 observations and >=30 distinct UTC dates. Otherwise prediction-AOD-only bin if it meets both thresholds. Otherwise global distribution if both thresholds met. Record fallback level, counts, distinct dates and fitted q for every possible bin and both levels. If global fails, flag interval uncalibrated and do not manufacture widths. Groups and cutpoints fixed before opening calibration arrays.",
+    "weighting": "Normalize hierarchy weights once within each calibrated stratum; repeat within that same stratum by day/arm/case/row (MAIAC) or date/site/(fragment or location) (AERONET) rather than simple accidental pooled frequency. Quantile ties retain the mass at the first crossing. Report pooled coverage as sensitivity.",
+    "diagnostics": "Record calibration empirical coverage, width and counts (not an independent performance claim). Report held-out final coverage/width/signed and absolute errors, date and 28-day block bootstrap intervals where supported; additionally report coverage by reference AOD <=0.2, >0.8, >1.5, nearest distance, no support, geography, year, missingness/atmospheric conditions and pre-defined independent events. Interval coverage on ground stations and observable MAIAC does not establish all-weather calibration. Small extreme group counts and uncalibrated strata remain explicit.",
+    "final_freeze": "Freeze all interval tables, hierarchy/fallback, data and code hashes and calibration metadata before final scientific values are opened. No re-estimation from final residuals."
+  },
+  "final_evaluation": {
+    "temporal": "All nonpurged 2022-2025 dates (1447). Same fixed benchmark and selection-free comparators: selected model, CAMS, frozen direct-derived coordinate forest, own residual forest, coordinate-free residual forest, simple CAMS spatial-only L20/a1/t1.75/d1. Report separately across actual AERONET gap, 50 km station mask observed, daily product all/any gap, and paired MAIAC masked errors. Do not re-rank to select a different production model.",
+    "spatial": "Primary temporal context retains development exclusion mask. Outer geographically withheld rectangle core and frozen station-cluster holdout are separate independent target sets; predictions from the exact frozen primary forest. No training/refitting or tuning/calibration on these targets; no same-day spatial support from the reserved region/station buffers for the geographic-transfer evaluation. Report full-product support outside holdout only as a separately labelled scenario if required.",
+    "baseline_comparisons": "Compare all named models on exactly common targets and signed outputs. Date and 28-day block clusters pair every candidate to CAMS and selected model. Report sparse groups without inferential CIs. Distinguish MAIAC and AERONET task results, and product gap-fill versus unblended CAMS. No final dataset suitability claim before coverage/homogeneity/uncertainty evaluation."
+  },
+  "geometry_absent": "Primary overpass-representative daily field remains missing and separately flagged where no complete geometry/source/time is available. A separately validated fallback definition, if required for an all-grid daily archive, must not alter the main estimand or be described as observed-overpass AOD.",
+  "scientific_closure": false
+}

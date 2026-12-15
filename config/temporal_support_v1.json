@@ -1,0 +1,17 @@
+{
+  "version": "temporal_support_v1",
+  "decision_stage": "Implementation rule fixed before rebuilt model fits or tuning scores; informed by development geometry diagnostics, not a physical-orbit identification claim.",
+  "primary_support": "Same UTC date and platform, nominal token time within plus/minus 30 minutes of the target token. Apply the entire spatial benchmark mask and experiment-specific geographic exclusion to every source token before any query.",
+  "maximum_time_offset_minutes": 30,
+  "time_offset_sensitivity_minutes": [0, 10, 30],
+  "justification": "Exact tile timestamps can differ within a satellite sweep. The development metadata audit found at most five minutes in local ownership groups. Thirty minutes is a bounded support window, not proof of identical physical passes; exact-token and ten-minute sensitivity remain required.",
+  "minimum_native_pixels": [1, 5],
+  "distance": "Exact nearest spherical grid-centre distance with radius 6371.0088 km to the retained support of this target token. No observation means positive infinity, not a missing distance or a fabricated zero. No daily-union substitution, distance clipping or mean-latitude degree conversion.",
+  "fusion": "Each support innovation must use its own nominal-time CAMS/ERA5 and RF prediction. This module defines admissible support; it does not select or fit a fusion method.",
+  "evaluation_sampling": "Uniform without replacement from valid rows AFTER the whole mask and minimum-native rule. Preserve all zero-target cases. Record N, n and N/n, plus exact seed. Negative valid AOD is retained; no outcome-dependent resampling.",
+  "sample_budgets_per_date_case": {"screening": 256, "refinement": 1024},
+  "sampling_nesting": "One permutation per date/case/population; smaller budgets are prefixes. Minimum-one and minimum-five are different populations and must be reported separately.",
+  "daily_product": "The main field requires finite predictions for every geometry-present fragment and known complete source coverage. Aggregate by native geometry counts. Retain partial diagnostic and coverage flags separately; zero geometry or incomplete sources cannot be silently called a complete daily estimate.",
+  "geometry_absent_policy": "Do not invent a satellite time or substitute a different temporal estimand. Main field is missing with an explicit geometry/source flag. A continuous calendar does not establish all-weather complete spatial coverage; any later fallback needs its own definition and validation.",
+  "scientific_closure": false
+}

@@ -1,0 +1,18 @@
+{
+  "version": "development_benchmark_masks_v1",
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "support_source": "results/rebuild_2026_12_05/full_development_v1",
+  "donor_source": "results/rebuild_2026_12_06/weather_donors_development_v1",
+  "phase": "development",
+  "dates": "All eligible development dates; no target or overlap filtering. Purged dates remain in the parent calendar and are not benchmark targets.",
+  "real_masks": "Target geometry AND donor geometry AND NOT donor any-pass retrieval. Unknown donor geometry/source absence is never labelled a retrieval gap. The mask applies to every target-date fragment, independently of its own observed AOD.",
+  "circle_masks": "Use every frozen uniform-grid centre, repeat and radius from the calendar design: five repeats at radii 10, 50, 100, 200 and 400 km. Full spherical circle on the ROI grid, without re-centring or geometry truncation. Empty target intersections are retained.",
+  "support_removal": "For each stored mask, partition ALL observed fragments into withheld and retained with a bitwise mask. Store primary-exclusion-aware counts per exact token and their daily union. Never remove only sampled targets; no sample has been drawn at this stage.",
+  "counts": "Primary-domain counts use retrieval presence (at least one valid native pixel), not the minimum-five-pixel sensitivity population. Fragment counts are not independent observations; daily union is not synchronous support.",
+  "storage": "Bit-packed masks, case metadata, per-fragment support counts, source checksums and daily output hashes. These are frozen development mask artifacts, not model predictions.",
+  "evaluation_guard": "Development masks are for implementation and geometry diagnostics. Applying them to a model trained on these same targets does not yield independent validation. Model-ranking scores must use separately prepared tuning dates or appropriately excluded fits.",
+  "remaining": "No nearest-support distance is inferred from daily unions. Compute distances for each experiment's declared temporal support; target sampling, prediction and metrics remain separate. These transferred masks do not identify all-weather or MNAR reconstruction accuracy.",
+  "workers_default": 4,
+  "model_fit_performed": false,
+  "scientific_closure": false
+}

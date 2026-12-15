@@ -1,0 +1,12 @@
+# Günlük MAIAC AOD rekonstrüksiyonu
+
+Bu depo 2003–2025 dönemi için 0,05° çözünürlüklü günlük AOD₅₅₀ ürününü hazırlayan kodu ve deney ayarlarını içerir. Çalışma MODIS Terra/Aqua MAIAC gözlemlerini, uydu geçiş saatlerine hizalanan CAMS EAC4 ve ERA5 alanlarını ve AERONET V3 Seviye 2.0 yer ölçümlerini kullanır.
+
+1. [Veri ve uydu geçişleri](docs/01-prepare-inputs.md). MAIAC arşivinin kapsamı, Terra/Aqua geçişleri ve UTC hizalama.
+2. [Deney tasarımı ve maskeler](docs/02-build-benchmark.md). Geliştirme, model seçimi, kalibrasyon ve test yılları. Gerçek veri boşluklarından üretilen maskeler, coğrafi ayırımlar ve destek mesafeleri.
+3. [Model deneyleri ve seçim](docs/03-compare-models.md). 284 ayrı RF eğitimi, 900 mekânsal tarif, eşleştirilmiş hata ve çalışma süresi karşılaştırmaları.
+4. [Kalibrasyon ve bağımsız test](docs/04-calibrate-and-test.md). Altı önceden belirlenmiş model, AERONET karşılaştırmaları, aerosol olayları ve tahmin aralıkları.
+5. [Günlük NetCDF üretimi](docs/05-produce-archive.md). Birleştirilmiş AOD, Terra/Aqua katmanları ve hücre bazında kaynak bilgisi.
+6. [Grafikler ve sonuç tabloları](docs/06-recreate-figures.md). Tüm adayların Taylor diyagramları, sıralamalar, değişken önemleri, haritalar ve sağlamlık analizleri.
+
+Kurulum ve test komutları [ana README'de](README.md). Kaynak veriler, üretilen maskeler, eğitilmiş model dosyaları ve günlük NetCDF arşivi çalışma akışının harici girdileri ve çıktılarıdır.

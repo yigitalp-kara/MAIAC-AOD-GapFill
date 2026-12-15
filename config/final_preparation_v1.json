@@ -1,0 +1,16 @@
+{
+  "version":"final_preparation_v1",
+  "phase":"final_test",
+  "years":[2022,2025],
+  "calendar_design":"results/rebuild_2026_12_05/full_record_design_v2",
+  "development_reference":"results/rebuild_2026_12_05/full_development_v1",
+  "maximum_minutes":30,
+  "weather_sampling":{"max_rows_per_day":4096,"variables":["era5_tcc","era5_u10","era5_v10","cams_duaod550"],"rule":"Identical target-independent primary-domain geometry sampler and frozen development weather scaler."},
+  "target_storage":"Full compact retrieval-valid geometry-owned targets split into primary-domain targets.parquet and geographically excluded holdout_targets.parquet; separate files prevent held target from leaking into support. Both files together are exact full observed-token population on eligible dates, including valid signed negatives. Weather sampling remains primary-only.",
+  "geometry_policy":"Same native ownership/strict QA, exact orbit token, bitmaps and daily unions as audited development/tuning/calibration; target values withheld from both files on purged dates.",
+  "admission_guard":"Require frozen model and calibrated 90/95 interval table plus independent verification signature and source hashes before raw final scientific array access.",
+  "validation_protocol":"config/postfreeze_validation_protocol_v1.json",
+  "event_catalogue":"config/final_event_catalogue_v1.json",
+  "model_fit_performed":false,
+  "scientific_closure":false
+}

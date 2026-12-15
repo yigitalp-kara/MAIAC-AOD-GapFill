@@ -1,0 +1,24 @@
+{
+  "version":"final_evaluation_v1",
+  "phase":"final_test",
+  "protocol":"config/postfreeze_validation_protocol_v1.json",
+  "event_plan":"results/rebuild_2026_12_08/final_event_catalogue_v1/plan.json",
+  "comparators":{
+    "selected":"frozen model choice exactly (residual derived with coordinates, L20, a1, 1.25 taper, 0.1 density, no gate)",
+    "cams":"overpass-aligned uncorrected CAMS",
+    "residual_own":"rf::n1::residual_derived_with_coordinates::natural",
+    "direct_coord":"rf::n1::direct_derived_with_coordinates::natural",
+    "residual_no_coord":"rf::n1::residual_derived_without_coordinates::natural",
+    "spatial_only":"CAMS + observed-MAIAC isotropic blend L20/a1/t1.75/d1"
+  },
+  "populations":{
+    "masked":"n1 and n5; primary temporal and outer_core geographic test contexts separately; target rows from their disjoint frozen compact populations; all 31 planned cases on 1447 eligible dates, uniform 256 registered seed, full-mask removal from all source tokens; empty cases and source completeness retained.",
+    "ground":"n1 and n5 actual-gap and 50 km station-mask references; primary temporal, outer_core, held_station separate cohorts, overlap between outer and held station explicitly labelled and not pooled as independent. All same-date MAIAC support excludes the entire reserved region/station buffer. Raw MAIAC comparison only where actually observed under threshold.",
+    "daily":"n1 and n5, all complete-reference location-days and any/all actual gap separately; every geometry fragment composed with geometry-native count, observed preserved. CAMS filler and separate unblended CAMS. No source-incomplete day silently renormalized."
+  },
+  "nearest_support":"Exact temporal 30 minute same platform/date reduction, exact float64 grid coordinates, full registered support mask. For station radius 50 km use actual station coordinates for each query; calculate nearest admissible support globally, not a radius proxy. Both L20 candidates have zero station-masked blend because the target grid centre lies within <15 km of the station and the allowed nearest support is >35 km.",
+  "intervals":"Apply only independently verified table, no refit. n1 masked MAIAC, n1 actual-gap ground fragment, n1 daily any-gap ground: use their separately calibrated prediction/support bins. Held spatial/held-station coverage is transfer evaluation of primary-domain calibrated intervals. n5 and station masks are sensitivity, not same calibration estimand.",
+  "reporting":"Fixed all-date common-cohort metrics and equal date/arm/case/target or date/site/fragment/location risk, plus pooled. Reference AOD <=.2, (.2,.5], (.5,.8], (.8,1], (1,1.5], >1.5; tails >.8, >1.5; nearest <=10,10–25,25–50,50–100,100–200,200–400,>400 finite,no support; cloud fraction bins based on ERA5 tcc <=.25,.5,.75,1; CAMS dust AOD <=.1,.3,.8,>.8; platform, region, year, season, preselected source event windows, n1/n5 distinct. Report date/28-day paired intervals selected vs named comparators, sparse warnings, ground station cluster sensitivity and event equal weighting. All signs and adverse results retained; no selection or refit.",
+  "production_model_changed":false,
+  "scientific_closure":false
+}

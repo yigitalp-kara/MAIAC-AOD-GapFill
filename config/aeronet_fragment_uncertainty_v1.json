@@ -1,0 +1,20 @@
+{
+  "version": "aeronet_fragment_uncertainty_v1",
+  "source": "results/rebuild_2026_12_08/aeronet_fragment_scores_v2",
+  "source_signature": "b5e19bfc876027920e8c6567ac3016405c32f1ddd0c36a8de9a8f8ffca4ea5a1",
+  "protocol": "config/expanded_tuning_protocol_v1.json",
+  "repetitions": 5000,
+  "seed": 20261206,
+  "block_days": 28,
+  "methods": ["utc_date", "moving_block_28_days"],
+  "strata": ["all", "aod_le_0.2", "tail_gt_0.8", "tail_gt_1.5", "distance_gt_100_finite", "no_support"],
+  "weightings": ["equal_date_site_fragment", "pooled_fragment"],
+  "tasks": ["actual_gap", "station_mask_all", "station_mask_observed"],
+  "minimum_native": [1, 5],
+  "pools": ["primary", "west", "central", "east"],
+  "registration": "Point results were already computed. Retain every candidate and all six scientific strata in each registered task, context and population; no error-selected subsets. Other thirteen strata retain point estimates. Tuning inference is exploratory, not confirmatory.",
+  "resampling": "Use the 1067 consecutive eligible UTC dates, including zero-eligible-reference dates. Shared date indices or shared overlapping 28-day blocks over that same calendar for every candidate and population, preserving multiplicity. Each draw recomputes its denominator for the declared stratum: nonempty dates for equal-date-site weighting, fragment count for pooled weighting. Empty draws are explicitly counted and excluded from conditional quantiles, never assigned zero error. No interval or guard decision for fewer than 30 represented dates or fewer than 95 percent valid draws; retain and flag point results and existence of sparse evidence. Thirty dates is a screening threshold, not a power guarantee or count of independent events.",
+  "contrasts": "Every candidate versus CAMS; every candidate versus raw MAIAC on the identical observed-mask population only; every applicable gate/fusion versus own RF background and gate-added/fusion-added matched component; matched minimum-native training anchors and matched sampling arms against natural. No cross-population contrast. All contrasts are candidate minus reference RMSE; two-sided percentile 95 percent and one-sided upper 95 percent with shared draws. No multiplicity-adjusted superiority claim.",
+  "guard": "Only primary external actual-gap low-AOD, equal-date-site weighting, date-bootstrap upper 95 percent candidate-minus-CAMS <= 0.005, separately n1/n5. Record statistical threshold and available evidence without declaring a production winner. Block result is sensitivity, not a new gate. No selection or refit.",
+  "limits": "No physical-event or station-cluster resampling in this date/block analysis. Raw comparison only where available and identical. No daily production, prediction intervals, model ranking across unlike populations, retrospective tuning or calibration/final values."
+}

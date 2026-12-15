@@ -1,0 +1,24 @@
+{
+  "version": "aeronet_native_neighborhood_v1",
+  "inputs": "results/rebuild_2026_12_08/aeronet_tuning_inputs_v1",
+  "input_signature": "6482d3a55cf744a3e6b7666487ec7d850bb641d444589da874f94988fc4f0131",
+  "cohort": "results/rebuild_2026_12_08/aeronet_tuning_cohort_v1",
+  "cohort_signature": "251fd28628ae3182394b0ab5064bce9fa7fb61829ab35befc0c716190490fc0d",
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "phase": "tuning",
+  "radii_km": [
+    5,
+    10,
+    25
+  ],
+  "integration_dates": [
+    "2017-01-15",
+    "2018-07-02",
+    "2019-12-17"
+  ],
+  "population": "All eligible reference rows of the already verified 1067-day station cohort, retaining missing references and raw retrievals. Only exact nominal tile-orbit tokens used in the station-cell reference, with frozen same-coordinate +/-30 minute AERONET means. This compares native vs grid on identical token windows, not a new merged physical pass definition. Keep all match and excluded identities.",
+  "geometry": "WGS84 geodesic circle around true station coordinates, 5/10/25 km; native pixel-centres within each circle. For tuning do not open reserved-region/station scientific values: declare each radius unavailable if a nearest excluded grid centre is within radius+5 km (conservative cell-diagonal protection) or the radius+5 km boundary crosses the ROI. 85/93 eligible locations have fully admissible 25 km circles from metadata-only check; boundary cases explicitly unavailable rather than clipped. No geometry at central cell means no frozen reference token, so neighborhood-only passes outside the source cohort are outside estimand.",
+  "methods": "Equal native pixel AOD550 mean, strict QA and packed range, valid negative retrievals preserved. Two separate native variants: geometry-owned (same 30-minute duplicate geometry ownership as grid) and exact-token geometry before temporal ownership (no double counting within the same nonoverlapping tile/token); no swath weighting. Min observed pixels 1 and 5 separate. Raw single-cell grid comparator from frozen reference row. Retain geometry, valid count, sum and mean per radius and variant. Source-incomplete dates flagged; do not use partial source in primary metrics. No model predictions, 12 UTC comparison or refit.",
+  "verification": "All native/source tile identities and shape/coordinate checks; independent full-tile centre mapping check on fixed tiles; separate raw array oracle on three fixed dates for sampled station/token/radius/ownership; every owned single-cell count and mean matches previously verified central-cell data for safe locations. Atomic per-day preparation and independent metrics on available versus common reference rows later. No selection/final/calibration values.",
+  "metrics": "For each radius, ownership variant and minimum native count, report raw native and raw grid accuracy on their own available and on identical common reference rows; also grid across all eligible locations as separate coverage diagnostic. Restrict native-radius comparisons to safe circles. Reference/source complete required; preserve explicit excluded/missing reasons. Equal date/site/fragment and pooled fragment metrics (RMSE, MAE, bias, r, R2). Additionally aggregate geometry-weighted daily native and grid means over every central reference fragment, without renormalizing a missing native/MAIAC retrieval; compare daily values on common and available complete-reference location-days. These daily means share central-cell geometry weights, not a native-radius pooled 24-hour mean."
+}

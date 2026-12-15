@@ -1,0 +1,17 @@
+{
+  "version": "tuning_preparation_v1",
+  "phase": "tuning",
+  "years": [2017, 2019],
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "development_reference": "results/rebuild_2026_12_05/full_development_v1",
+  "maximum_minutes": 30,
+  "target_storage": "All retrieval-valid nominal-token grid rows outside primary held station/region buffers on eligible tuning dates. Compact AOD550 and native support/QA counts, without 42-feature full-domain grids. This is an evaluation target index, never a training input.",
+  "target_sampling": "Deferred until masks are constructed using the frozen development weather scaler. Uniform mask-conditional sampling uses config/temporal_support_v1.json; keeping the full compact population allows exact N/n and avoids missing small masks due to pre-sampling.",
+  "weather_sampling": {"max_rows_per_day": 4096, "variables": ["era5_tcc", "era5_u10", "era5_v10", "cams_duaod550"], "rule": "Same independent uniform geometry-row sampling as audited development preparation; target success and magnitude never condition selection."},
+  "source_policy": "Frozen latest-processing source catalog; preflight yearly inventory and before/after size/ns-mtime verification. Existing raw checksums are not represented as newly measured. All output, plan and code hashes are measured.",
+  "purge_policy": "All 1095 dates retained. Only 1067 eligible dates store targets; 28 boundary dates store geometry/weather only, and never become fit or evaluation targets.",
+  "fragment_support": "Retain per-token geometry, observed minimum-one and observed minimum-five bit masks; masks are not a daily-time substitute. Reserved regions retain availability metadata but no target values in this output.",
+  "model_fit_performed": false,
+  "scientific_closure": false,
+  "remaining": "Apply frozen weather scaler, generate tuning masks, compute sampled target features and admissible support distances, freeze RF/fusion selection rules, then fit only development training rows. Calibration 2020-2021 and final 2022-2025 values stay unopened."
+}

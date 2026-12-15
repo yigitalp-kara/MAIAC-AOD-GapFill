@@ -1,0 +1,40 @@
+{
+  "version": "conditional_diagnostics_v1",
+  "protocol": "config/expanded_tuning_protocol_v1.json",
+  "sources": {
+    "1": {
+      "analysis": "results/rebuild_2026_12_07/fusion_uncertainty_v1",
+      "signature": "ed8dfeb45695a499eaf023331fdfc3905f99214f4de14c5c5023fe9230a8195e"
+    },
+    "5": {
+      "analysis": "results/rebuild_2026_12_08/fusion_min5_uncertainty_v1",
+      "signature": "f423aa082c019973fb597751b42f47b2f424e16e1bf85aac229da3432402d530"
+    }
+  },
+  "expected_dates": 1067,
+  "integration_dates": [
+    "2017-01-15",
+    "2018-07-02",
+    "2019-12-17"
+  ],
+  "integration_root": "results/rebuild_2026_12_08/conditional_diagnostics_integration_v1",
+  "pools": [
+    "primary",
+    "west",
+    "central",
+    "east"
+  ],
+  "window_minutes": 30,
+  "evaluation_cap": 256,
+  "strata": 40,
+  "registration": "Post-completion exploratory diagnostic design fixed before new stratified scores are inspected. AOD and nearest-distance cutpoints come from the existing expanded protocol. Weather and coverage categories are descriptive fixed cutpoints, not tuned thresholds or universal physical classes. All 900 fusion recipes and every previously compared refinement RF/CAMS reference remain; no score-dependent shortlist.",
+  "scope": "Full 1067-day tuning calendar, separate native1/native5 targets, all four pools; 918 candidates per native1 pool and 920 per native5 pool. No refit, production selection or calibration/final values. Signed predictions; zero-floor sensitivity remains separate.",
+  "axes": "Forty fixed rows: overall real masks; six AOD bins plus >0.8 and >1.5 tails; six finite nearest-support bins plus no support and finite >100km; ERA5 total-cloud fraction <=0.2/(0.2,0.8]/>0.8; wind <5/[5,10)/>=10 m/s; Terra/Aqua; land/water; retrieval fraction quartiles; any/none native cloudy pixels; calendar/weather arms separately; five circular-radius stresses. Target AOD, meteorology, land and cloud diagnostics are conditional on retrieval-valid targets and do not resolve MNAR alone.",
+  "estimand": "Within each stratum and date, average each nonempty case equally within present mask arms and present arms equally. Average available dates equally for each pool and period. Empty cases/arms/dates retained as counts; no empty stratum is a zero-error result. Circles remain separate radius stresses. No four-context stratified average, avoiding silent reweighting from missing pools.",
+  "weights": "Use original N/n case inclusion weights for pooled sufficient statistics. Estimated stratum population is a Horvitz-Thompson sum of membership weights, not an exact population census. Pooled membership counts include repeated targets across masks; unique targets reported within each date/pool/stratum. Conditional balanced moments normalize within nonempty cases and arms, rather than weighting by estimated stratum size.",
+  "metrics": "RMSE, MAE, signed bias, Pearson r, 1-SSE/SST R2, negative-prediction fraction. Correlation and R2 derive from aggregate moments for the stated weighting, not averaged correlations. Variance <=1e-14 produces undefined correlation/R2. Report balanced-date and pooled-IPW estimands separately. No confidence intervals or winner claims in this diagnostic stage.",
+  "missing_information": "QA/view-angle/surface-reflectance mechanisms are not substituted by land/water or cloudy-native counts. These require additional inputs/analyses. Nominal-overpass, observable orbit-grid metrics are not 24-hour or actual-gap AERONET accuracy.",
+  "validation": "All overall-real daily risks must reproduce independently verified source values for every model. Synthetic boundary, weighting, empty-group, repeated-target and population tests; three fixed real dates with an independent scalar-label/case/arm oracle, signed predictions and unchanged resume. Full source hashes and complete source calendar checked.",
+  "production_model_selected": false,
+  "scientific_closure": false
+}

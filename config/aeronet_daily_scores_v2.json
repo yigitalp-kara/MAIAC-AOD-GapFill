@@ -1,0 +1,35 @@
+{
+  "version": "aeronet_daily_scores_v2",
+  "fragment_source": "results/rebuild_2026_12_08/aeronet_fragment_scores_v2",
+  "fragment_signature": "b5e19bfc876027920e8c6567ac3016405c32f1ddd0c36a8de9a8f8ffca4ea5a1",
+  "phase": "tuning",
+  "pools": [
+    "primary",
+    "west",
+    "central",
+    "east"
+  ],
+  "minimum_native": [
+    1,
+    5
+  ],
+  "tasks": [
+    "product_all",
+    "product_any_gap",
+    "product_all_gap",
+    "masked_all",
+    "masked_complete_raw"
+  ],
+  "integration_dates": [
+    "2017-01-15",
+    "2018-07-02",
+    "2019-12-17"
+  ],
+  "estimand": "Geometry-native-count-weighted mean over every required nominal orbit fragment of a station-cell day. This is an overpass mean, not a 24-hour mean. Source-complete days with finite reference at every required fragment only enter errors. Zero-geometry days remain in coverage with undefined values. Never renormalize a missing required fragment.",
+  "product": "For each native threshold preserve raw MAIAC at every adequately observed fragment; otherwise use each candidate's already frozen available-support inference. Also report unblended geometry-weighted CAMS and development-bias CAMS on the same rows. In product columns the ordinary cams ID means a gap-fill blend with raw MAIAC, not unblended CAMS. No clipping.",
+  "mask": "Use the existing independently computed per-station 50 km masked support at every required fragment, including observed fragments. This forces reconstruction throughout that location-day. Compare raw MAIAC only where all fragments meet the native threshold. No whole-region or station-union mask. The two unblended CAMS columns are explicitly identical aliases in masked tasks.",
+  "populations": "All complete daily references; the subset requiring at least one gap fill; the subset with no observed required fragments; the complete reference cohort with forced station masking; and the forced mask cohort where all raw MAIAC fragments qualify. These five tasks have separate scores. Native-1 and native-5 populations are separate. Keep all 920 original candidates and two unblended baseline identities; raw only on complete observed-mask population.",
+  "weights": "Within date and daily AOD stratum, give each distinct station equal total weight and its selected reference-complete locations equal weight. Then equal weight per represented date. Secondary pooled location-day metrics. Reference daily value uses geometry counts, not repeated observation count. All and fixed AOD bins and tails (9 groups); overall/year/season. Preserve valid negatives. Point results only; no model choice or new fit.",
+  "audit": "All date/source hashes and every fragment/geometry/ref coverage sum, raw-preserving equality, complete reference weights and both baseline aliases. Three fixed dates independently reconstruct every recipe and daily location mean from individual fragments, verify all task moments and common raw samples. Full source identity/coverage and report aggregation checks. No final or calibration values opened.",
+  "revision": "v1 integration failed after the day arithmetic during atomic folder rename because the local oracle pooled-sum variable shadowed the os module. v2 changes this variable name, retains the numerical module and adds the raw-day moment oracle. No registered v1 source modified."
+}

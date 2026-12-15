@@ -1,0 +1,20 @@
+{
+  "version": "fusion_tuning_v1",
+  "numerical_contract": "config/fusion_numerics_v1.json",
+  "innovation_source": "results/rebuild_2026_12_07/fusion_innovations_v1",
+  "gate_source": "results/rebuild_2026_12_07/fusion_gate_inputs_v1",
+  "pools": ["primary", "west", "central", "east"],
+  "phase": "tuning",
+  "window_minutes": 30,
+  "minimum_native": 1,
+  "evaluation_cap": 256,
+  "expected_recipes_per_pool": 900,
+  "expected_days": 1067,
+  "score_scope": "All 900 registered branches in all four pools on the complete 1067-date tuning calendar. No early stopping or candidate pruning. Backgrounds are unchanged cached 1024/day seed42 models. All signed membership-specific predictions are exactly reconstructable from persisted kernel moments, cached backgrounds and cached tree dispersions.",
+  "aggregation": "Equal cases within each calendar/weather arm, equal present real-mask arms within date, equal dates. Four-context ranking averages four context MSE values before square root. Empty cases remain explicit; circular masks are retained as separate stress results. No confidence intervals or production selection in this stage.",
+  "support_diagnostics": "Per-case inverse-inclusion-weighted support weights, proportion below .05, absolute change from the unmodified RF (CAMS for spatial-only), and gate-open fraction. Ungated branches have implicit gate=1. These describe the sampled masked target population, not full production-grid confidence. Count=0 on skipped_beyond_taper rows is a computational shortcut, not proof of no observations.",
+  "verification": "Synthetic exact family versus frozen single-kernel oracle, complete catalogue, mask/time/cell reduction equivalence, membership-specific scoring and independent balanced aggregation. Three predetermined real dates execute moments only and compare kernel oracles before the full scientific run is registered. Full run checks all earlier nearest distances and background-only case/date statistics. Completed restart must leave outputs unchanged.",
+  "integration_dates": ["2017-01-15", "2018-07-02", "2019-12-17"],
+  "scientific_closure": false,
+  "production_model_selected": false
+}

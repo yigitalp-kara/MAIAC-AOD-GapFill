@@ -1,0 +1,10 @@
+{
+  "version":"full_domain_extension_v1",
+  "primary_archive":"results/rebuild_2026_12_09/full_production_orbits_v2",
+  "output_policy":"Create a separate, complete same-file NetCDF release copy; preserve all root and orbit variables exactly. Primary archive and manifests remain immutable.",
+  "extension":"aod550_full_domain = original aod550 where finite; otherwise equal Terra/Aqua CAMS AOD550 at two geometry-derived local-solar reference times. aod550_cams_full_domain = original overpass-aligned pure CAMS where finite; otherwise same CAMS reference. This is a heterogeneous-support coverage extension, not a spatially continuous observed-overpass estimate, nor 24-hour mean.",
+  "clock":"Per date and platform, native-geometry-count-weighted mean of nominal MAIAC local solar time (UTC + grid longitude/15 modulo 24), independent of AOD/QA retrieval value. If a platform has no geometry, use nominal historical 10.5 (Terra) or 13.5 (Aqua), flagged. Constrain reference only if needed to the complete downloaded CAMS 03-18 UTC bracket for the entire domain, explicitly flag any constrained clock. Longitude-dependent reference UTC = reference local solar hour - longitude/15. Interpolate CAMS linearly in time, bilinearly in space, no extrapolation.",
+  "source_flags":"0 preserves primary AOD; 1 CAMS-only because no primary MAIAC geometry; 2 CAMS-only because raw source-incomplete day. No satellite pass invented; no calibrated primary AOD interval assigned to the fallback.",
+  "diagnostics":"Compute all-domain seam gradient diagnostic separately by common raw, both primary reconstructed, and raw-only pairs with geometry-defined UTC/platform transition vs stable using fixed 17 May 2007 diagnostic thresholds. Report annual and final period risk and source-completeness counts. Compare reference-time CAMS on common geometry to actual overpass CAMS, and to available time-matched daily AERONET (reference timing sensitivity; not true missing-region validation). No selection or smoothing.",
+  "model_changed":false
+}

@@ -1,0 +1,35 @@
+{
+  "version": "fusion_min5_uncertainty_v1",
+  "protocol": "config/expanded_tuning_protocol_v1.json",
+  "fusion_source": "results/rebuild_2026_12_07/fusion_min5_v1",
+  "fusion_signature": "d0f893be1e236b12111a8636add397c22e7a3a3695cc5443ec18e16f33fb38d6",
+  "rf_source": "results/rebuild_2026_12_07/rf_min5_uncertainty_v1",
+  "rf_signature": "4e61dec32422d0d791ff3cd0151a229b8275e208a901944a2c9d9f56ec452c85",
+  "repetitions": 5000,
+  "seed": 20261206,
+  "block_days": 28,
+  "methods": [
+    "utc_date",
+    "moving_block_28_days"
+  ],
+  "expected_days": 1067,
+  "recipes_per_pool": 900,
+  "external_references_per_context": 20,
+  "preflight_dates": [
+    "2017-01-15",
+    "2018-07-02",
+    "2019-12-17"
+  ],
+  "registration": "Fixed after complete independently audited native5 fusion and RF source outputs existed, before these pooled native5 fusion results or paired intervals were inspected. Uses the prior identity-defined full 900-recipe catalogue; all 20 native5 RF/CAMS references are retained. Exploratory tuning analysis, not preregistration before all study data or confirmatory final inference.",
+  "scope": "All 900 unchanged spatial/gate/background recipes on the separate native5 target/support population, in four pools and equal-four-context MSE. References are all 16 native1-trained RF, two native5-trained RF anchors and both CAMS baselines evaluated on the exact same native5 targets. Fusion backgrounds remain the original native1-trained forests. No refit, seed selection, calibration/final values or production selection.",
+  "comparisons": "Every fusion recipe versus all 20 same-population RF/CAMS references; every modified RF branch versus its own unchanged RF; gate+fusion versus its same gate and its same ungated fusion; every fusion branch versus the matched isotropic spatial-only reference. In addition, every unordered pair of levels of base, gate threshold, L, aspect ratio, taper endpoint and density constant while all remaining semantic recipe coordinates are fixed. Numeric differences use larger-minus-smaller, base identity differences use lexical order and are descriptive. Identical oriented pairs are deduplicated with combined family tags. No arbitrary all-pairs comparisons of simultaneously different spatial settings, no data-dependent filtering or favorable-interval selection.",
+  "case_audit": "Require both complete independently verified sources before registration. Recheck all 1067 days, original native5 case populations, counts, weights and all 900 recipes including empty cases. Recompute equal-case/real-arm daily risk, compare all unchanged backgrounds to the exact native1-trained references on native5 targets and compare all source aggregates.",
+  "resampling": "Reuse the registered 5000 UTC-date and non-circular 28-day moving-block draws (seed 20261206), jointly for all models and pools, retaining date multiplicity. Four contexts are averaged on the MSE scale before the same date resampling. Save indices, block starts, exposure, original point RMSE and bootstrap mean separately. Use two-sided 95% linear percentile intervals for RMSE and paired candidate-minus-reference RMSE, never differences of marginal endpoints.",
+  "limits": "Unadjusted exploratory tuning intervals; not individual prediction intervals, retraining uncertainty or final superiority. The 28-day block is a fixed sensitivity with edge underrepresentation and seasonal/dependence limits. Native1 versus native5 evaluation uses different target/support populations: raw score differences are not causal threshold effects. All current candidate-reference contrasts use the same native5 population. Actual-gap/event AERONET, AOD/distance/weather strata, structure/cost, calibrated intervals, homogeneity and final testing remain separate.",
+  "verification": "Synthetic complete catalogue, independent case/date arithmetic, exact pairing and sign, missing/changed sources and full-completion guards. Three fixed real preflight dates compare all recipe/date values with independent arm arithmetic. After completion verify three fixed source dates by direct prediction/blend and case-error arithmetic, complete date/block indices, direct multivariate bootstrap replicates, every interval and unchanged completed resume.",
+  "production_model_selected": false,
+  "scientific_closure": false,
+  "evaluation_minimum_native": 5,
+  "evaluation_cap": 256,
+  "window_minutes": 30
+}

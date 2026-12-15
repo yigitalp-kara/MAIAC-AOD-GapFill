@@ -1,0 +1,24 @@
+{
+  "version": "weather_donor_matching_v1",
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "weather_source": "results/rebuild_2026_12_05/full_development_v1",
+  "execution_phase": "development",
+  "variables": ["era5_tcc", "era5_u10", "era5_v10", "cams_duaod550"],
+  "selected_weather_donors_per_block": 3,
+  "standardisation": "Equal-date mean and population standard deviation (ddof=0), fitted only to eligible development dates with complete finite weather summaries and n>0. No weighting by geometry population, no clipping or transformation. A zero-variance variable is inactive and uses scale 1; all inactive variables yield tied zero distances.",
+  "distance": "Mean squared standardised target-minus-donor difference across every corresponding daily offset and active variable in the complete sequence. This compares daily trajectories, not only 28-day averages. No time warping or independent daily donor selection.",
+  "selection": "Select the lowest-distance three of the already frozen twelve weather candidates. Ties are resolved by original candidate rank, then donor start date. Calendar donors remain a separate unchanged arm. Weather/calendar overlap is retained and identified, not replaced.",
+  "missing_policy": "A weather candidate needs finite summaries on every target and donor date. Keep unavailable candidates and reasons in the score table. Retain blocks with fewer than three usable candidates, including zero, in block diagnostics; never expand or redraw candidates. Calendar mapping remains unchanged even when weather is unavailable.",
+  "future_application": "Persist this development-only scaler and the matching rule for later phases; never refit the scaler on tuning, calibration or final-test weather. This run opens only development weather values. All-phase calendar metadata may be checked.",
+  "mask_semantics": "These are donor date mappings, not materialised benchmark masks or reconstruction scores. Later transfer uses geometry-present retrieval gaps, excludes unknown geometry/source absence, applies the full mask before target sampling to every retained same-date fragment, and computes distances using declared temporal support.",
+  "decision_timing": "Rule fixed after full-development input preparation, before inspecting donor rankings or fitting any rebuilt model. The four variables and candidate sequences were specified in the preceding frozen calendar design; three selected donors matches its calendar arm budget.",
+  "limitations": [
+    "Daily weather means cover sampled geometry-present rows outside held region/station buffers; they are not area-weighted or all-weather means.",
+    "Domain means cannot establish local cloud/plume pattern similarity; raw wind components may cancel spatially.",
+    "Choosing smaller weather distance guarantees closer matching on this score, not improved reconstruction or an identified missing-data mechanism.",
+    "Candidate sequences can overlap each other and calendar donors; 28-day blocks are not independent physical dust events.",
+    "Retrieval-dependent missingness and unobserved AOD remain unidentifiable from transplanted masks alone. Independent AERONET and separate diagnostics remain required."
+  ],
+  "model_fit_performed": false,
+  "scientific_closure": false
+}

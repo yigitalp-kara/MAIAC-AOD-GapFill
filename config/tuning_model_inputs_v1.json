@@ -1,0 +1,15 @@
+{
+  "version": "tuning_model_inputs_v1",
+  "phase": "tuning",
+  "sample_source": "results/rebuild_2026_12_06/tuning_target_samples_v1",
+  "temporal_windows_minutes": [0, 10, 30],
+  "minimum_native": [1, 5],
+  "scope": "All 1067 eligible tuning dates; immutable sampled targets only. No fitting or calibration/final-year scientific values.",
+  "features": "42 registered features, raw CAMS/ERA5 interpolated to each target's own nominal orbit token before derived calculations. Reuse each unique target across all memberships.",
+  "support": "Same UTC date/platform and registered time window. Entire benchmark mask removed from every source token. Primary excludes reserved region/stations; held-band support additionally excludes entire band plus buffer. Minimum 1/5 observation bitmaps separate.",
+  "distance": "Exact spherical grid-centre distance, radius 6371.0088 km. Unique spatial support union only for distance; no-support = +infinity, nearest index -1. This does not choose fusion innovation weights or duplicate-support reduction.",
+  "storage": "Features keyed by date+target_id; distances keyed by date+membership_row, referencing upstream membership file SHA. Sampling probabilities and empty populations remain unchanged upstream.",
+  "audit": "All row identities, masks, finite predictors, nested support monotonicity and no-support accounting; per date 100 raw feature scalar comparisons from independent clock/four-corner arithmetic and 144 independent full-support haversine comparisons. Matched earlier weather values also checked.",
+  "model_fit_performed": false,
+  "scientific_closure": false
+}

@@ -1,0 +1,22 @@
+{
+  "version": "rf_min_native_v1",
+  "protocol": "config/expanded_tuning_protocol_v1.json",
+  "refinement_source": "results/rebuild_2026_12_07/rf_refinement_v1",
+  "learning_curve_source": "results/rebuild_2026_12_07/rf_learning_curve_v1",
+  "expected_refinement_signature": "616190538a05169e02088d35f1d60bbb4c18253db115476952641ea0aa8d1661",
+  "training_cap": 1024,
+  "evaluation_cap": 256,
+  "training_minimum_native": 5,
+  "evaluation_minimum_native": 1,
+  "pools": ["primary", "west", "central", "east"],
+  "anchors": ["direct_derived_with_coordinates", "residual_derived_without_coordinates"],
+  "seed": 42,
+  "fit_budget": 8,
+  "sampling_arm": "natural",
+  "registration": "Implements the already registered minimum-five-native training sensitivity. Fix the cap at the completed 1024-row refinement reference before any n5 scores. The learning-curve outcome does not choose this cap, anchors or seed.",
+  "training": "All 5100 eligible development dates, own original rank_<pool>_n5 prefixes up to 1024 per date. Never filter a selected n1 prefix. Preserve native populations and any empty/underfilled dates, exclusions and equal-date weight 1/n_date. Reuse the shared RF setting from Stage A.",
+  "evaluation": "Reuse byte-identical Stage A n1 evaluation matrices: all 1067 tuning dates, same masks, targets, case weights and empty cases. This isolates the training-eligibility change. The separate registered min5 evaluation-population sensitivity remains pending and must use its own stored min5 sample.",
+  "reference": "Reuse the eight completed matching natural refinement fits by verified reference. Save paired case/date MSE, signed predictions and adverse differences. Do not refit a favourable reference.",
+  "runtime": "Prepare four matrices in up to four workers. Eight fits begin only after audited learning-curve completion to avoid concurrent fitting queues, using up to four fits with eight threads each. This ordering does not select scientific settings. Concurrent timings are not isolated cost measurements.",
+  "closure": "Training eligibility sensitivity only. No production model selection, calibration/final values or reviewer closure. Fewer contributing native pixels are not established as a bias source by this experiment alone."
+}

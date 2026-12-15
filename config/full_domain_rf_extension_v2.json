@@ -1,0 +1,10 @@
+{
+  "version": "full_domain_rf_extension_v2",
+  "primary_archive": "results/rebuild_2026_12_09/full_production_orbits_v2",
+  "output_policy": "Create a separate, complete same-file NetCDF release copy; preserve all root and orbit variables exactly. Primary archive and manifests remain immutable.",
+  "extension": "aod550_full_domain = original aod550 where finite; otherwise mean frozen coordinate-aware residual RF prediction at two AOD-independent geometry-derived daylight reference clocks. No local innovation fusion without actual nominal geometry. Retain original CAMS at actual support, and CAMS reference at missing geometry, in aod550_cams_full_domain. Same daily file, no refit. Extrapolated RF values are flagged; not observed MAIAC, not an independent validation claim.",
+  "clock": "Same per-platform local-solar clock from native geometry. Clip explicitly if needed to the common availability of all CAMS and ERA5 variables, guaranteed 03\u201317 UTC ERA5 and CAMS 03\u201318 brackets on every calendar date; use 18 UTC only if ERA5 available that day. All actual primary nominal timestamps are unchanged. Historical clock fallback flagged if no platform geometry. No extrapolation of predictor times.",
+  "source_flags": "0 primary unchanged; 1 RF-only reference estimate with no nominal MAIAC geometry; 2 RF-only reference estimate for source-incomplete calendar day. These source populations remain distinct; primary empirical intervals not assigned to fallback.",
+  "diagnostics": "Same fixed seam metrics, reference-clock time sensitivity. Preserve and compare matched-date station primary, actual CAMS, reference-clock CAMS and RF on observed-geometry stations as a timing sensitivity, not a validation of unseen ocean domain. Report fallback counts and RF\u2013CAMS differences. No new selection, no smoothing.",
+  "model_changed": false
+}

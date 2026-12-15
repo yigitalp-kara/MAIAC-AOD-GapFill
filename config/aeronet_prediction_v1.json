@@ -1,0 +1,20 @@
+{
+  "version": "aeronet_prediction_v1",
+  "inputs": "results/rebuild_2026_12_08/aeronet_tuning_inputs_v1",
+  "input_signature": "6482d3a55cf744a3e6b7666487ec7d850bb641d444589da874f94988fc4f0131",
+  "integration_inputs": "results/rebuild_2026_12_08/aeronet_inputs_integration_v1",
+  "integration_input_signature": "c085526cf513a881d601ac6efb49754d89b305bd72c93b12cbf40210dd8a6c6e",
+  "model_registry": "results/rebuild_2026_12_07/rf_min5_evaluation_v1",
+  "model_registry_signature": "1774dd293870149097e8c65eae80fba5da1cd4b63c31ab12b208f19771992b33",
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "pools": ["primary", "west", "central", "east"],
+  "batch_rows": 16384,
+  "candidates": "All unchanged 64 refinement forests plus eight minimum-five training anchors from the verified registry, plus CAMS and the frozen development-only CAMS bias in each pool. No new fitting, score-based removal, seed change or candidate selection.",
+  "geography": "Primary predicts all eligible cohort cells. Held-band models predict only their corresponding frozen validation core cells. Preserve the trained band/station/outer exclusions. Store date and source-local target_id for every prediction; missing AERONET or MAIAC does not remove inputs.",
+  "native_sensitivity": "The eight minimum-five training anchors retain that label. Subsequent minimum-one versus minimum-five missingness populations must be reported separately; their raw scores are not a causal threshold comparison.",
+  "dispersion": "Store population tree standard deviation for the same 12 frozen spatial-fusion backgrounds. This is a gate input, not a calibrated prediction interval.",
+  "outputs": "Signed per-fragment predictions, feature identities, selected-feature and training provenance, raw inference timing and hashes. No AERONET error metrics or ranking in this stage; masked-station, actual-gap and daily reconstruction estimands require a separately registered scoring/fusion stage. Runtime here is an execution diagnostic, not the controlled model-selection cost benchmark.",
+  "validation": "All model/source identities, finite predictions, and held-band mapping; three fixed dates, fixed row positions and every candidate checked against individual tree predictions and residual offset. Baselines checked exactly. Completed resume must not change outputs.",
+  "production_model_selected": false,
+  "scientific_closure": false
+}

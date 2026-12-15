@@ -1,0 +1,73 @@
+{
+  "version": "full_development_samples_v1",
+  "created_utc": "2026-12-05T13:27:32.717650+00:00",
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "verified_development_run": "results/rebuild_2026_12_05/streaming_natural_development_v1",
+  "phase": "development",
+  "years": [
+    2003,
+    2016
+  ],
+  "maximum_minutes": 30,
+  "natural_reservoir_cap": 8192,
+  "minimum_native_pixels": [
+    1,
+    5
+  ],
+  "pools": [
+    "primary",
+    "west",
+    "central",
+    "east"
+  ],
+  "boundary_dates": "Process all 5114 dates; the last 14 purged dates have support/weather diagnostics but no training sample. Empty source/geometry/observed pools are explicit zero-sample records, never deleted calendar dates.",
+  "source_policy": "Use frozen latest-processing source_files.parquet. Recheck year inventory before launch/resume and path/size/ns-mtime before and after each day. This is metadata identity verification, not a newly measured raw HDF SHA256. Output/plan/code SHA256 are measured. No extra whole-archive raw checksum pass.",
+  "enriched_sampling": {
+    "strata": [
+      "water_AOD_le_0.2",
+      "water_AOD_0.2_0.5",
+      "water_AOD_0.5_0.8",
+      "land_AOD_le_0.2",
+      "land_AOD_0.2_0.5",
+      "land_AOD_0.5_0.8",
+      "all_AOD_0.8_1.0",
+      "all_AOD_gt_1.0"
+    ],
+    "relative_quota_weights": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "stratum_reservoir_cap": 2048,
+    "stage_budgets": {
+      "screening": 256,
+      "tuning_refinement": 1024,
+      "final_training": 2048
+    },
+    "allocation": "For every pool/date, allocate min(B,N) total rows. Give one slot to every nonempty stratum, then proportional largest-remainder allocations with saturation and redistribution until the budget is filled. N_h and deterministic quotas recorded for each stage.",
+    "historical_relation": "Relative 1000/1000/1000 per land-water normal stratum, 1000 at 0.8-1 and 500 above 1 reflect src/models/build_training_dataset.py. This is a matched-budget adaptation with redistribution; not a literal rerun of the historical daily target or undersized old samples.",
+    "selection": "Uniform seeded within-stratum rank; the same observations serve unweighted enrichment and inverse-inclusion correction N_h/n_h. Natural sample uses N/n. Both restore only retrieval-valid row distribution, not unobserved all-weather AOD.",
+    "decision_timing": "Frozen before new full-development preparation and before any rebuilt RF fit; informed by the historical algorithm and development preprocessing checks, not model scores."
+  },
+  "weather_sampling": {
+    "max_rows_per_day": 4096,
+    "population": "All geometry-present nominal-token grid rows outside primary station/region exclusion, including retrieval failures; sample by independent seed without AOD/QA conditions.",
+    "variables": [
+      "era5_tcc",
+      "era5_u10",
+      "era5_v10",
+      "cams_duaod550"
+    ],
+    "purpose": "Build development-only standardisation and weather-donor matching summaries; retain observed/missing flags for conditional missingness diagnostics. Geometry-absent coverage is outside this sampling universe.",
+    "summary": "Unweighted means of the four variables on a uniform geometry-row sample; exact N/n and seed stored. Not an area-weighted or all-weather mean."
+  },
+  "fragment_support": "Persist bit-packed geometry and observed masks for every exact nominal token, in addition to daily unions; later temporal-support distances must use these declared fragment times.",
+  "resume": "One locked coordinator; atomic daily directory commit. Resume verifies frozen identity and every completed output checksum. Preserve incomplete directories under incomplete/. Failed dates are recorded and stop new dispatch.",
+  "scope": "Only 2003-2016 science inputs. No RF fitting, calibration/final test, production model choice or reviewer closure.",
+  "scientific_closure": false
+}

@@ -1,0 +1,23 @@
+{
+  "version": "tuning_min5_inputs_v1",
+  "protocol": "config/expanded_tuning_protocol_v1.json",
+  "reference_source": "results/rebuild_2026_12_06/rf_stage_a_v1",
+  "expected_reference_signature": "fb9e06fbc6358314b84772324d3abe82eb9415dbbadd0098f248dc3b981182dc",
+  "sample_source": "results/rebuild_2026_12_06/tuning_target_samples_v1",
+  "feature_source": "results/rebuild_2026_12_06/tuning_features_v1",
+  "distance_source": "results/rebuild_2026_12_06/tuning_distances_v1",
+  "mask_source": "results/rebuild_2026_12_06/benchmark_masks_tuning_v1",
+  "calendar_design": "results/rebuild_2026_12_05/full_record_design_v2",
+  "pools": ["primary", "west", "central", "east"],
+  "evaluation_cap": 256,
+  "minimum_native": 5,
+  "support_windows_minutes": [0, 10, 30],
+  "integration_dates": ["2017-01-15", "2018-07-02", "2019-12-17"],
+  "integration_source": "results/rebuild_2026_12_07/tuning_min5_inputs_integration_v1",
+  "scope": "Prepare all 1067 eligible tuning dates and four target pools using the previously stored independent min5 populations and rank prefixes. No fitting, predictions, scores, model selection, calibration or final-year values.",
+  "sampling": "Select each case/pool/minimum=5 rank 1..min(N,256). Never obtain min5 targets by filtering the min1 sample. Retain exact N/n weights and every empty case; retain the original membership_row and all three precomputed min5 support distances.",
+  "identity": "Features are shared only by exact date+target_id+orbit_token+grid identity. Preserve signed MAIAC AOD, own nominal overpass predictors, source masks, independent held-region exclusions and all calendar dates. Matrices have explicit per-date offsets and checked links.",
+  "interpretation": "Changing target eligibility changes the evaluation population. A raw min5 versus min1 score difference alone is not a causal improvement. Model comparisons must use the identical min5 targets and weights. Min5 support distances additionally change support eligibility; do not confuse this with the already completed min5-training-only sensitivity on fixed min1 evaluation targets.",
+  "next_stage": "Apply the complete 16-candidate refinement family and both natural min5-trained anchors in each pool to these same min5 targets, without refitting; retain contemporaneous CAMS and development-only CAMS bias. Register that inference stage before calculating min5 scores. Fusion and its min5 support checks remain a separate required stage.",
+  "scientific_closure": false
+}

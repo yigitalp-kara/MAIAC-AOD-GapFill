@@ -1,0 +1,26 @@
+{
+  "version": "tuning_target_samples_v1",
+  "phase": "tuning",
+  "target_source": "results/rebuild_2026_12_06/tuning_preparation_v1",
+  "mask_source": "results/rebuild_2026_12_06/benchmark_masks_tuning_v1",
+  "seed": 20261206,
+  "maximum_per_case_pool_minimum": 1024,
+  "nested_prefix": 256,
+  "target_pools": [
+    "primary",
+    "west",
+    "central",
+    "east"
+  ],
+  "minimum_native": [
+    1,
+    5
+  ],
+  "scope": "All eligible tuning dates; every registered mask, primary domain and three held-band target cores. This creates target rows and membership/weight manifests only. Predictors and same-time support distances remain a subsequent step.",
+  "sampling": "One deterministic uniform permutation after applying the complete mask, geography and minimum native support, without using AOD magnitude. Keep all empty populations and negative valid targets. 256 is a prefix of 1024.",
+  "geography": "Held-band targets are inside the band core and outside primary outer/station exclusions. Later prediction must use its matched fit/support exclusions; this stage does not fit a model.",
+  "weights": "Exact N,n and N/n for each budget, case, pool and minimum native population. Metric weighting is separately fixed in expanded_tuning_protocol_v1.json.",
+  "verification": "Per-day sample populations independently matched to full fragment bitmaps; target identities checked against source rows, masks, native counts, membership/rank uniqueness and exact output readback. Completed files rehashed before completion.",
+  "model_fit_performed": false,
+  "scientific_closure": false
+}

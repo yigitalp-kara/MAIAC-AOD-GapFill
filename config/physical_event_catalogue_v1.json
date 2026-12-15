@@ -1,0 +1,88 @@
+{
+  "version": "physical_event_catalogue_v1",
+  "registered_utc": "2026-12-08T15:10:00Z",
+  "phase": "tuning",
+  "calendar_source": "results/rebuild_2026_12_05/full_record_design_v2",
+  "reference_source": "results/rebuild_2026_12_08/aeronet_tuning_cohort_v1",
+  "prediction_source": "results/rebuild_2026_12_08/aeronet_fragment_scores_v2",
+  "scope": "Externally documented dust/mixed aerosol dates and independently specified regional windows. A convenience set, not an exhaustive catalogue or random sample. No model predictions, RMSE, MAIAC availability, or AERONET magnitude was used to choose the dates or spatial windows. Earlier aggregate tuning results exist; this is not prospective registration of the entire study. Some events are moderate dust layers, not necessarily extreme column AOD. Source-reported aerosol type is not assumed throughout the region.",
+  "context_days_each_side": 1,
+  "window_policy": "Keep every source date/range as core; add +/-1 UTC day for contextual event-window evaluation. Merge intersecting or adjacent expanded windows into a common date cluster even across different regions; do not count related cases as independent replicates. Spatial windows are conservative analysis bounds, not detected plume footprints. Use union of only the regions active on each date. Preserve empty events, region exclusions, and eligibility counts. Do not infer retrievals during completely cloudy conditions.",
+  "source_groups": [
+    {
+      "source_id": "iberian_2017",
+      "citation": "CAMS global validation report, winter 2017, section 5.2; cross-reference lidar study of February 2017 intrusion",
+      "url": "https://atmosphere.copernicus.eu/sites/default/files/repository/CAMS84_2015SC2_D84.1.1.7_2017DJF_v1.1_0.pdf#page=105",
+      "corroboration": "https://www.sciencedirect.com/science/article/pii/S016980951930287X",
+      "type": "Saharan dust",
+      "regions": [[27, 45, -15, 25]],
+      "intervals": [["2017-02-20", "2017-02-27"]]
+    },
+    {
+      "source_id": "cyprus_2017",
+      "citation": "Balloon-borne in situ profiling of Saharan dust over Cyprus, ACP 21, 6781 (2021)",
+      "url": "https://acp.copernicus.org/articles/21/6781/2021/",
+      "type": "Saharan dust",
+      "regions": [[30, 40, 12, 39]],
+      "intervals": [["2017-04-19", "2017-04-23"]]
+    },
+    {
+      "source_id": "ophelia_2017",
+      "citation": "A complex aerosol transport event over Europe during the 2017 Storm Ophelia, ACP 20, 13557 (2020); observed dust and wildfire aerosol",
+      "url": "https://acp.copernicus.org/articles/20/13557/2020/",
+      "corroboration": "https://acp.copernicus.org/articles/19/3557/2019/",
+      "type": "Mixed dust and wildfire smoke; much of the UK is north of the ROI",
+      "regions": [[20, 50, -30, 12]],
+      "intervals": [["2017-10-13", "2017-10-20"]]
+    },
+    {
+      "source_id": "crete_2018",
+      "citation": "Solomos et al. (2018), Atmosphere 9, 240; EARLINET event study; Romania transport on 23 March",
+      "url": "https://www.mdpi.com/2073-4433/9/7/240",
+      "corroboration": "https://acp.copernicus.org/articles/20/10775/2020/",
+      "type": "Severe Saharan dust",
+      "regions": [[27, 50, 15, 40]],
+      "intervals": [["2018-03-21", "2018-03-23"]]
+    },
+    {
+      "source_id": "sofia_2019",
+      "citation": "Large-Scale Saharan Dust Episode in April 2019, Atmosphere 13, 981 (2022)",
+      "url": "https://www.mdpi.com/2073-4433/13/6/981",
+      "type": "Large-scale Saharan dust",
+      "regions": [[27, 50, 10, 40]],
+      "intervals": [["2019-04-22", "2019-04-26"]]
+    },
+    {
+      "source_id": "finokalia_antikythera",
+      "citation": "Daskalopoulou et al. (2021), ACP 21, 927–949; four lidar-confirmed dates, section 2",
+      "url": "https://acp.copernicus.org/articles/21/927/2021/",
+      "type": "Lidar-confirmed Saharan dust; not necessarily high AOD",
+      "regions": [[30, 40, 19, 30]],
+      "intervals": [["2017-07-25", "2017-07-25"], ["2018-03-16", "2018-03-16"], ["2018-10-20", "2018-10-20"], ["2019-06-23", "2019-06-23"]]
+    },
+    {
+      "source_id": "potenza_lidar_series",
+      "citation": "Observations of Saharan Dust Intrusions over Potenza, Southern Italy, During 13 Years of Lidar Measurements, Remote Sensing 17, 453 (2025), all 2017–2019 tabulated dates",
+      "url": "https://www.mdpi.com/2072-4292/17/3/453",
+      "type": "Documented lidar dust intrusions; not necessarily high AOD",
+      "regions": [[35, 45, 10, 22]],
+      "intervals": [
+        ["2017-02-27","2017-02-27"], ["2017-06-29","2017-06-29"], ["2017-07-10","2017-07-10"], ["2017-07-20","2017-07-20"], ["2017-08-31","2017-08-31"],
+        ["2018-01-08","2018-01-08"], ["2018-02-05","2018-02-05"], ["2018-04-19","2018-04-19"], ["2018-04-26","2018-04-26"], ["2018-05-31","2018-05-31"], ["2018-06-11","2018-06-11"], ["2018-09-06","2018-09-06"], ["2018-10-18","2018-10-18"], ["2018-11-08","2018-11-08"],
+        ["2019-03-07","2019-03-07"], ["2019-06-06","2019-06-06"], ["2019-06-10","2019-06-10"], ["2019-06-13","2019-06-13"], ["2019-06-17","2019-06-17"], ["2019-07-01","2019-07-01"], ["2019-07-03","2019-07-03"], ["2019-07-04","2019-07-04"], ["2019-08-01","2019-08-01"], ["2019-10-28","2019-10-28"]
+      ]
+    }
+  ],
+  "evaluation": {
+    "pool": "primary",
+    "minimum_native": [1, 5],
+    "strata": ["all", "low_le_0.2", "high_gt_0.8", "extreme_gt_1.5"],
+    "tasks": ["actual_gap", "station_mask_observed"],
+    "event_weighting": "Equal date within event cluster, equal site within date and equal fragment within site; then equal nonempty event clusters. Also retain per-event metrics and pooled-fragment summaries. Results are for matched AERONET observations inside event windows, not necessarily dust at each station.",
+    "station_weighting": "All tuning dates, actual-gap task only; equal-weight geographic station components (frozen 50km grouping), within a component use pooled fragment errors. Secondary pooled component bootstrap retains group sizes. No independence from atmospheric events is claimed.",
+    "uncertainty": "5000 shared bootstrap cluster draws, candidate-minus-CAMS RMSE, 95% percentile intervals only if at least 30 represented clusters and 95% valid draws, not a guarantee of power or independence. Sparse event/tail groups retain point estimates, count and per-cluster range; no interval fabricated. No event-based choice of model."
+  },
+  "production_model_selected": false,
+  "calibration_or_final_values_opened": false,
+  "scientific_closure": false
+}

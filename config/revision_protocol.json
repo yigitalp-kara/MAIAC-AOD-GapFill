@@ -1,0 +1,119 @@
+{
+  "protocol_version": "rebuild_v1_2026_11_30",
+  "created_utc": "2026-11-30T15:44:19.351215+00:00",
+  "scope": "Fresh reconstruction from raw MAIAC, CAMS, ERA5 and AERONET. Historical trained models, V2 samples and production arrays are not inputs.",
+  "phase_years": {
+    "development": [
+      2003,
+      2016
+    ],
+    "tuning": [
+      2017,
+      2019
+    ],
+    "calibration": [
+      2020,
+      2021
+    ],
+    "final_test": [
+      2022,
+      2025
+    ]
+  },
+  "spatial_holdout": {
+    "lat_min": 25.0,
+    "lat_max": 35.0,
+    "lon_min": 20.0,
+    "lon_max": 35.0,
+    "buffer_km": 100.0
+  },
+  "seed": 42,
+  "date_selection_seed": 20261130,
+  "target_candidates": [
+    "strict_qa_equal_orbit_then_native_pixel_grid_mean",
+    "historical_weighted_mosaic_recomputed_from_raw"
+  ],
+  "sample_design": {
+    "training": "uniform without replacement within date, no AOD enrichment",
+    "sample_weight": "eligible_pixel_count/sample_count per date",
+    "pilot_train_samples_per_day": 12000,
+    "test": "uniform sampled target pixels after removing the complete gap from same-day support"
+  },
+  "initial_candidates": [
+    {
+      "id": "rf30_d15_l1",
+      "n_estimators": 30,
+      "max_depth": 15,
+      "min_samples_leaf": 1
+    },
+    {
+      "id": "rf100_d15_l1",
+      "n_estimators": 100,
+      "max_depth": 15,
+      "min_samples_leaf": 1
+    },
+    {
+      "id": "rf100_dnone_l5",
+      "n_estimators": 100,
+      "max_depth": null,
+      "min_samples_leaf": 5
+    }
+  ],
+  "evaluation": {
+    "real_missingness": "transplant another date whole missingness map before sampling targets",
+    "circular_radii_km": [
+      100,
+      200
+    ],
+    "distance_bins_km": [
+      0,
+      25,
+      50,
+      100,
+      200
+    ],
+    "bootstrap_unit": "calendar date",
+    "min_dates_for_generalization_claim": 30,
+    "primary_estimand": "retrieval-valid target grid cells under transferred missingness; MNAR inference limited",
+    "low_aod_max": 0.2,
+    "model_selection": "Keep CAMS, M6 and S1 competitors; choose on separate tuning evidence, not a preferred architecture"
+  },
+  "predictor_timing": {
+    "initial": "12 UTC baseline, explicitly mismatched",
+    "required_followup": "Actual per-orbit timing; interpolate hourly ERA5 and 3-hour CAMS when obtained, or quantify error versus time offset",
+    "final_timing_issue_closed": false
+  },
+  "aeronet": {
+    "version": 3,
+    "level": "2.0",
+    "temporal_half_window_minutes": 30,
+    "native_radius_km": 25,
+    "minimum_native_pixels": 5,
+    "minimum_aeronet_observations": 2,
+    "sensitivity_radius_km": [
+      5,
+      10,
+      25
+    ],
+    "timestamp_source": "HDF Orbit_time_stamp; tile/orbit nominal UTC, not per-pixel exact acquisition time"
+  },
+  "calibration": {
+    "planned_method": "split conformal using untouched 2020-2021 calibration dates after model selection",
+    "nominal_coverage": [
+      0.8,
+      0.9,
+      0.95
+    ],
+    "report_strata": [
+      "AOD regime",
+      "gap distance",
+      "region",
+      "year",
+      "event"
+    ],
+    "status": "not yet implemented; event calibration/generalization requires evaluation"
+  },
+  "final_test_policy": "Do not open final-test arrays during development/tuning. Freeze target processing and model before final evaluation. These years were in the previous paper; they are held out from the rebuilt fit/selection, not historically unseen to the researchers.",
+  "full_record_plan": "After target QA and tuning protocol verification, process all 8401 daily dates; the initial 29-date run is engineering/development only, not a replacement for full-record validation.",
+  "publication_policy": "No publication/DOI submission or external communication in this run."
+}
