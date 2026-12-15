@@ -79,16 +79,9 @@ def copy_checked(src,dst,expected):
     with src.open('rb') as f,dst.open('wb') as w:
         for b in iter(lambda:f.read(8*1024**2),b''):h.update(b);w.write(b)
     req(h.hexdigest()==expected,'Primary source NetCDF SHA changed')
-def work(src,day):
-    s=STATE;out=s['out'];p=s['plan'];src=Path(src)/'days'/day;dest=out/'days'/day
-    original=load(src/'manifest.json');mh=sha256_file(src/'manifest.json');req(original['date']==day,'Source day differs')
-    if (dest/'manifest.json').exists():
-        m=load(dest/'manifest.json');req(m['signature']==p['signature'] and m['source_manifest_sha256']==mh and sha256_file(dest/'aod550.nc')==m['output_sha256']['aod550.nc'],'Existing extension changed');return m
-    tmp=dest.with_name('.'+day+'.partial')
-    if tmp.exists():
-        dst=out/'incomplete';dst.mkdir(exist_ok=True);os.replace(tmp,dst/(day+'_'+str(time.time_ns())))
-    tmp.mkdir(parents=True);start=time.monotonic();srcnc=src/'aod550.nc';new=tmp/'aod550.nc'
-    copy_checked(srcnc,new,original['output_sha256']['aod550.nc'])
+def extend_fields(new,day,s,station_idx):
+    """Append the released full-domain fields to a newly written primary NetCDF."""
+    p=s['plan']
     with Dataset(new,'r+') as nc:
         nc.set_auto_mask(False);lat=nc['lat'][:];lon=nc['lon'][:];np.testing.assert_array_equal(lat,LAT);np.testing.assert_array_equal(lon,LON)
         existing=list(nc.variables);req('aod550_full_domain' not in existing,'Already extended source')
@@ -98,7 +91,6 @@ def work(src,day):
         source=np.where(known,0,np.where(status==4,2,1)).astype('u1');req((known|(status==0)|(status==4)).all(),'Unexpected primary missingness')
         # Compute the genuinely frozen residual RF at the same approximate platform
         # clocks, only for missing primary cells + matched stations for sensitivity.
-        st=pd.read_parquet(src/'station_daily.parquet');station_idx=st.flat_grid_index.to_numpy(int) if len(st) else np.empty(0,int)
         missing_ids=np.flatnonzero(~known.ravel());ids=np.union1d(missing_ids,station_idx)
         yy=LAT[ids//SHAPE[1]];xx=LON[ids%SHAPE[1]];preds=[];cs=[];checks=0
         for platform in [0,1]:
@@ -120,6 +112,20 @@ def work(src,day):
         for name,a,meaning in [('aod550_full_domain',full,'Original primary AOD where available; otherwise frozen residual RF AOD evaluated at estimated daylight reference times'),('aod550_cams_full_domain',camfull,'Original overpass-aligned CAMS where available; otherwise CAMS-only estimated daylight-reference AOD')]:
             v=nc.createVariable(name,'f4',('time','lat','lon'),zlib=True,complevel=2,shuffle=True,chunksizes=(1,100,200),fill_value=np.float32(np.nan));v[0]=a;v.long_name=meaning;v.units='1';v.ancillary_variables='full_domain_source'
         v=nc.createVariable('full_domain_source','u1',('time','lat','lon'),zlib=True,complevel=2,shuffle=True,chunksizes=(1,100,200),fill_value=False);v[0]=source;v.flag_values=np.arange(3,dtype='u1');v.flag_meanings='primary_preserved rf_reference_geometry_absent rf_reference_source_incomplete';v.long_name='Full domain source identity; RF reference estimates have no primary prediction interval and no actual nominal pass'
+    return existing,primary,cams,raw,status,terra,weighted,clocks,basis,utc,raw_clocks,mass,ref,known,source,rf_ref,full,camfull,checks
+
+def work(src,day):
+    s=STATE;out=s['out'];p=s['plan'];src=Path(src)/'days'/day;dest=out/'days'/day
+    original=load(src/'manifest.json');mh=sha256_file(src/'manifest.json');req(original['date']==day,'Source day differs')
+    if (dest/'manifest.json').exists():
+        m=load(dest/'manifest.json');req(m['signature']==p['signature'] and m['source_manifest_sha256']==mh and sha256_file(dest/'aod550.nc')==m['output_sha256']['aod550.nc'],'Existing extension changed');return m
+    tmp=dest.with_name('.'+day+'.partial')
+    if tmp.exists():
+        dst=out/'incomplete';dst.mkdir(exist_ok=True);os.replace(tmp,dst/(day+'_'+str(time.time_ns())))
+    tmp.mkdir(parents=True);start=time.monotonic();srcnc=src/'aod550.nc';new=tmp/'aod550.nc'
+    copy_checked(srcnc,new,original['output_sha256']['aod550.nc'])
+    st=pd.read_parquet(src/'station_daily.parquet');station_idx=st.flat_grid_index.to_numpy(int) if len(st) else np.empty(0,int)
+    (existing,primary,cams,raw,status,terra,weighted,clocks,basis,utc,raw_clocks,mass,ref,known,source,rf_ref,full,camfull,checks)=extend_fields(new,day,s,station_idx)
     with Dataset(new) as nc:
         nc.set_auto_mask(False);req(all(k in nc.variables for k in existing),'Original variables lost')
         for k,a in [('aod550',primary),('aod550_cams_unblended',cams),('maiac_observed_only',raw),('status',status),('terra_geometry_fraction',terra),('geometry_weighted_utc_hour',weighted),('aod550_full_domain',full),('aod550_cams_full_domain',camfull),('full_domain_source',source)]:

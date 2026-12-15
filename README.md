@@ -4,6 +4,16 @@ This repository contains the experiment and production code for daily 550 nm aer
 
 [Workflow](#workflow) · [Türkçe çalışma akışı](README.tr.md)
 
+## Run one day
+
+Set up your personal Earthdata, ADS and CDS access and install the study environment once. Then select a date:
+
+```sh
+python scripts/run_selected_day.py --date 2022-03-18 --plot
+```
+
+The command retrieves the selected day's inputs for the study domain, applies the released RF–SF model and writes the daily NetCDF, a provenance manifest and the optional four-panel map. [Setup, output and archive reuse](docs/05-produce-archive.md#run-one-day).
+
 ## Why fill MAIAC gaps?
 
 Clouds and retrieval quality screening leave holes in daily satellite AOD maps. Gaps can obscure part of an aerosol plume or interrupt its progression across successive maps. RF–SF combines accepted MAIAC retrievals with estimated AOD in the gaps, using CAMS EAC4, ERA5 and nearby retained retrievals where available. The resulting daily grids help track aerosol patterns across the study area.

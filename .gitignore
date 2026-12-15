@@ -15,6 +15,7 @@ hosts.yml
 
 /data/
 /results/
+/outputs/
 /logs/
 /models/
 /models_out/
