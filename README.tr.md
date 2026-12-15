@@ -23,7 +23,17 @@ Bulutlar ve kalite filtreleri, günlük MAIAC AOD haritalarında bir aerosol tab
 
 ## Başka bir bölgede kullanım
 
-RF–SF iş akışı Brezilya gibi yeni bölgelere uyarlanabilir. Bölgenin MAIAC, CAMS ve ERA5 verileriyle yerel model eğitimi ve bağımsız doğrulama gerekir. Yayımlanan modelin performans kanıtı, çalışmanın Kuzey Afrika, Avrupa ve Orta Doğu’yu kapsayan alanına aittir. [Bölgesel uyarlama rehberi ve test sonuçları](docs/07-adapt-to-new-regions.md).
+**RF–SF, Brezilya gibi yeni bölgelere uyarlanabilir.** Bölgenin gridini ve MAIAC karolarını belirle, CAMS ve ERA5 verilerini yerel uydu geçişlerine hizala ve RF’yi bölgedeki MAIAC gözlemleriyle eğit. Modeli eğitim dışında tutulan yıllar ve bölgelerle, ayrıca yerel AERONET ölçümleriyle sınayabilirsin. Yayımlanan model enlem ve boylamı kullanıyor. Tek günlük hazır üretim komutu çalışmanın özgün alanı için ayarlı.
+
+2022–2025 testinde hata, AOD düzeyine ve kullanılan referansa göre değişti. Aşağıdaki RMSE değerleri her satırda aynı örnekler üzerinden karşılaştırılıyor.
+
+| Test grubu | RF–SF | CAMS EAC4 |
+| --- | ---: | ---: |
+| Gerçek uydu boşlukları, AERONET AOD ≤ 0,2 | 0,0618 | 0,0689 |
+| Gerçek uydu boşlukları, AERONET AOD > 0,8 (134 eşleşme) | 0,7105 | 0,6533 |
+| Aktarılan maskelerle gizlenen MAIAC gözlemleri, AOD > 0,8 | 0,8022 | 1,0143 |
+
+AERONET AOD ≤ 0,2 grubunda ortalama işaretli sapma RF–SF için +0,0313, CAMS için +0,0148 oldu. Yeni bir bölgede düşük AOD, yüksek AOD ve yerel olaylar için hem sapmayı hem RMSE’yi ayrı değerlendirmek gerekir. [Bölgesel uyarlama adımları, coğrafi testler ve kaynaklar](docs/07-adapt-to-new-regions.md).
 
 Ana sayfadaki üç örnekte MAIAC, CAMS ve RF–SF ürünü aynı AOD renk ölçeğinde gösteriliyor. Geçiş panelinde Terra turuncu, Aqua mor, iki uydunun ortak kapsaması pembe. [Üç örnek güne bak](README.md#three-daily-examples).
 

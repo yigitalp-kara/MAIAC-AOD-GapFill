@@ -29,7 +29,17 @@ Clouds and retrieval quality screening leave holes in daily satellite AOD maps. 
 
 ## Adapting the workflow to another region
 
-The RF–SF workflow can be adapted to regions such as Brazil using regional MAIAC, CAMS and ERA5 inputs, local model fitting and independent validation. The released model and one-day command use the North Africa–Europe–Middle East study domain. [Regional adaptation guide and validation results](docs/07-adapt-to-new-regions.md).
+**RF–SF can be adapted to regions such as Brazil.** Define the local grid and MAIAC tiles, align CAMS and ERA5 to the local overpasses, and fit the residual forest on regional MAIAC observations. Evaluate the resulting model on held-out years and locations and against local AERONET measurements. The released model and one-day command use the original study domain, and the forest uses latitude and longitude as predictors.
+
+In the 2022–2025 study test, performance varied with the AOD regime and the reference. The table compares RMSE on matched samples.
+
+| Evaluation cohort | RF–SF | CAMS EAC4 |
+| --- | ---: | ---: |
+| Genuine satellite gaps, AERONET AOD ≤ 0.2 | 0.0618 | 0.0689 |
+| Genuine satellite gaps, AERONET AOD > 0.8 (134 matches) | 0.7105 | 0.6533 |
+| Withheld MAIAC retrievals in transferred masks, AOD > 0.8 | 0.8022 | 1.0143 |
+
+At AERONET AOD ≤ 0.2, mean signed bias was +0.0313 for RF–SF and +0.0148 for CAMS. For regional use, check bias and RMSE separately across low AOD, high AOD and locally important events. [Regional adaptation steps, holdout results and references](docs/07-adapt-to-new-regions.md).
 
 ## Three daily examples
 
