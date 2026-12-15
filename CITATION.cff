@@ -1,0 +1,14 @@
+cff-version: "1.2.0"
+message: "If you use this software, please cite this release."
+title: "MAIAC-AOD-GapFill"
+type: software
+authors:
+  - given-names: "Yiğitalp"
+    family-names: "Kara"
+    orcid: "https://orcid.org/0000-0002-1527-6064"
+  - given-names: "Cem"
+    family-names: "Özen"
+version: "1"
+date-released: "2026-12-15"
+url: "https://github.com/yigitalp-kara/MAIAC-AOD-GapFill/releases/tag/rf-sf-model-v1"
+repository-code: "https://github.com/yigitalp-kara/MAIAC-AOD-GapFill"

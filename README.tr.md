@@ -17,6 +17,8 @@ python scripts/run_selected_day.py --date 2022-03-18 --plot
 
 Komut çalışma bölgesinin gereken verilerini indirir, eğitilmiş RF–SF modelini çalıştırır ve günlük NetCDF ile dört panelli PNG üretir. [Kurulum ve tek günlük üretim](docs/05-produce-archive.md#run-one-day).
 
+18 Mart 2022 örneğini bir NetCDF okuyucusunda açarak AOD alanlarını ve Terra/Aqua geçişlerini inceleyebilirsin. [Örnek NetCDF’yi indir (42,6 MB)](https://github.com/yigitalp-kara/MAIAC-AOD-GapFill/releases/download/sample-2022-03-18/day_2022-03-18.nc).
+
 Bulutlar ve kalite filtreleri, günlük MAIAC AOD haritalarında bir aerosol tabakasının bir kısmını görünmez kılabilir. RF–SF, geçerli uydu gözlemlerini koruyarak kalan boşlukları CAMS, ERA5 ve erişilebilen yakın MAIAC gözlemleriyle tahmin eder. Böylece aerosol dağılımını birbirini izleyen günlerde daha kesintisiz takip etmek mümkün olur.
 
 Ana sayfadaki üç örnekte MAIAC, CAMS ve RF–SF ürünü aynı AOD renk ölçeğinde gösteriliyor. Geçiş panelinde Terra turuncu, Aqua mor, iki uydunun ortak kapsaması pembe. [Üç örnek güne bak](README.md#three-daily-examples).

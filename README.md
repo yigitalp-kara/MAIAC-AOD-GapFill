@@ -21,6 +21,8 @@ python scripts/run_selected_day.py --date 2022-03-18 --plot
 
 The command retrieves the selected day's inputs for the study domain, applies the released RF–SF model and writes the daily NetCDF, a provenance manifest and the optional four-panel map. [Setup, output and archive reuse](docs/05-produce-archive.md#run-one-day).
 
+Try the precomputed 18 March 2022 example in a NetCDF reader to explore the AOD fields and the Terra/Aqua overpass records. [Download the example NetCDF (42.6 MB)](https://github.com/yigitalp-kara/MAIAC-AOD-GapFill/releases/download/sample-2022-03-18/day_2022-03-18.nc).
+
 ## Why fill MAIAC gaps?
 
 Clouds and retrieval quality screening leave holes in daily satellite AOD maps. Gaps can obscure part of an aerosol plume or interrupt its progression across successive maps. RF–SF combines accepted MAIAC retrievals with estimated AOD in the gaps, using CAMS EAC4, ERA5 and nearby retained retrievals where available. The resulting daily grids help track aerosol patterns across the study area.
