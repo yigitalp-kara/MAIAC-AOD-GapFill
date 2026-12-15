@@ -2,6 +2,10 @@
 
 Bu depo 2003–2025 dönemi için 0,05° çözünürlüklü günlük AOD₅₅₀ ürününü hazırlayan kodu ve deney ayarlarını içerir. Çalışma MODIS Terra/Aqua MAIAC gözlemlerini, uydu geçiş saatlerine hizalanan CAMS EAC4 ve ERA5 alanlarını ve AERONET V3 Seviye 2.0 yer ölçümlerini kullanır.
 
+Bulutlar ve kalite filtreleri, günlük MAIAC AOD haritalarında bir aerosol tabakasının bir kısmını görünmez kılabilir. RF–SF, geçerli uydu gözlemlerini koruyarak kalan boşlukları CAMS, ERA5 ve erişilebilen yakın MAIAC gözlemleriyle tahmin eder. Böylece aerosol dağılımını birbirini izleyen günlerde daha kesintisiz takip etmek mümkün olur.
+
+Ana sayfadaki üç örnekte MAIAC, CAMS ve RF–SF ürünü aynı AOD renk ölçeğinde gösteriliyor. Geçiş panelinde Terra turuncu, Aqua mor, iki uydunun ortak kapsaması pembe. [Üç örnek güne bak](README.md#three-daily-examples).
+
 1. [Veri ve uydu geçişleri](docs/01-prepare-inputs.md). MAIAC arşivinin kapsamı, Terra/Aqua geçişleri ve UTC hizalama.
 2. [Deney tasarımı ve maskeler](docs/02-build-benchmark.md). Geliştirme, model seçimi, kalibrasyon ve test yılları. Gerçek veri boşluklarından üretilen maskeler, coğrafi ayırımlar ve destek mesafeleri.
 3. [Model deneyleri ve seçim](docs/03-compare-models.md). 284 ayrı RF eğitimi, 900 mekânsal tarif, eşleştirilmiş hata ve çalışma süresi karşılaştırmaları.

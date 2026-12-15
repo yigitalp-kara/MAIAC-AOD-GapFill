@@ -11,3 +11,17 @@ Plotting scripts consume the generated experiment tables. Run them from the repo
 | Missingness, texture and temporal robustness | [Gap size and persistence](../scripts/reviewer_gap_geometry_persistence.py), [geographic persistence](../scripts/reviewer_geographic_gap_persistence.py), [long-record breaks](../scripts/reviewer_long_record_break_sensitivity.py), [full-grid fusion](../scripts/reviewer_full_grid_fusion_audit.py) |
 
 Generate the cross-moment tables before plotting Taylor diagrams for the full set of fitted forests. The diagrams encode correlation, standard deviation and centered RMSE within a common cohort. Use the companion score and target-diagram tables for total RMSE and signed bias. Candidate counts differ across plot panels because the available references and matched targets depend on the evaluation task.
+
+## Daily maps on the README
+
+The gallery reads `maiac_observed_only`, `aod550_cams_full_domain` and `aod550_full_domain` from the release NetCDF. The fourth panel uses the grid's geometry counts and Terra fraction. Platform times are the earliest and latest nominal UTC tokens with geometry in the domain for that day.
+
+```sh
+aod_daily=results/rebuild_2026_12_09/full_domain_rf_extension_v3/days
+python scripts/plot_readme_examples.py --out-dir docs/images \
+  "$aod_daily/2007-05-17/aod550.nc" \
+  "$aod_daily/2022-03-18/aod550.nc" \
+  "$aod_daily/2024-04-23/aod550.nc"
+```
+
+If the Natural Earth 1:50m coastline and land boundary shapefiles are outside the local Cartopy data directory, pass their paths with `--coastline` and `--borders`.

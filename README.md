@@ -2,6 +2,24 @@
 
 This repository contains the experiment and production code for daily 550 nm aerosol optical depth (AOD) reconstruction on a 0.05° grid from 10° to 50° N and 30° W to 70° E. The analysis uses 2003–2025 MODIS Terra/Aqua MAIAC retrievals, CAMS EAC4 and ERA5 predictors aligned to nominal overpass times, and AERONET Version 3 Level 2.0 observations for ground comparison.
 
+[Workflow](#workflow) · [Türkçe çalışma akışı](README.tr.md)
+
+## Why fill MAIAC gaps?
+
+Clouds and retrieval quality screening leave holes in daily satellite AOD maps. Gaps can obscure part of an aerosol plume or interrupt its progression across successive maps. RF–SF combines accepted MAIAC retrievals with estimated AOD in the gaps, using CAMS EAC4, ERA5 and nearby retained retrievals where available. The resulting daily grids help track aerosol patterns across the study area.
+
+## Three daily examples
+
+Each figure compares the available **MAIAC observations**, the **CAMS EAC4 reference** and the **full-domain RF–SF reconstruction** on the same AOD scale. The fourth panel shows nominal MODIS overpass coverage. **Orange** marks Terra, **purple** marks Aqua and **rose** marks cells covered by both platforms. The UTC ranges summarize the nominal overpass times recorded for each platform that day.
+
+![17 May 2007. MAIAC, CAMS, reconstructed AOD and Terra and Aqua coverage.](docs/images/aod-2007-05-17.png)
+
+![18 March 2022. MAIAC, CAMS, reconstructed AOD and Terra and Aqua coverage.](docs/images/aod-2022-03-18.png)
+
+![23 April 2024. MAIAC, CAMS, reconstructed AOD and Terra and Aqua coverage.](docs/images/aod-2024-04-23.png)
+
+[Recreate these maps from the daily NetCDF files](docs/06-recreate-figures.md#daily-maps-on-the-readme).
+
 ## Workflow
 
 | Step | Purpose | Output |
@@ -45,5 +63,3 @@ This code repository includes the study configurations. Input archives, benchmar
 - AERONET Version 3 Level 2.0, NASA and the participating station teams. [Data usage and acknowledgements](https://aeronet.gsfc.nasa.gov/data_usage.html)
 
 Generated using Copernicus Climate Change Service and Copernicus Atmosphere Monitoring Service information. Neither the European Commission nor ECMWF is responsible for any use of this information.
-
-[Türkçe çalışma akışı](README.tr.md)
