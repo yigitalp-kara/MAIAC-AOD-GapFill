@@ -27,6 +27,10 @@ Try the precomputed 18 March 2022 example in a NetCDF reader to explore the AOD 
 
 Clouds and retrieval quality screening leave holes in daily satellite AOD maps. Gaps can obscure part of an aerosol plume or interrupt its progression across successive maps. RF–SF combines accepted MAIAC retrievals with estimated AOD in the gaps, using CAMS EAC4, ERA5 and nearby retained retrievals where available. The resulting daily grids help track aerosol patterns across the study area.
 
+## Adapting the workflow to another region
+
+The RF–SF workflow can be adapted to regions such as Brazil using regional MAIAC, CAMS and ERA5 inputs, local model fitting and independent validation. The released model and one-day command use the North Africa–Europe–Middle East study domain. [Regional adaptation guide and validation results](docs/07-adapt-to-new-regions.md).
+
 ## Three daily examples
 
 Each figure compares the available **MAIAC observations**, the **CAMS EAC4 reference** and the **full-domain RF–SF reconstruction** on the same AOD scale. The fourth panel shows nominal MODIS overpass coverage. **Orange** marks Terra, **purple** marks Aqua and **rose** marks cells covered by both platforms. The UTC ranges summarize the nominal overpass times recorded for each platform that day.

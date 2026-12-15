@@ -21,6 +21,10 @@ Komut çalışma bölgesinin gereken verilerini indirir, eğitilmiş RF–SF mod
 
 Bulutlar ve kalite filtreleri, günlük MAIAC AOD haritalarında bir aerosol tabakasının bir kısmını görünmez kılabilir. RF–SF, geçerli uydu gözlemlerini koruyarak kalan boşlukları CAMS, ERA5 ve erişilebilen yakın MAIAC gözlemleriyle tahmin eder. Böylece aerosol dağılımını birbirini izleyen günlerde daha kesintisiz takip etmek mümkün olur.
 
+## Başka bir bölgede kullanım
+
+RF–SF iş akışı Brezilya gibi yeni bölgelere uyarlanabilir. Bölgenin MAIAC, CAMS ve ERA5 verileriyle yerel model eğitimi ve bağımsız doğrulama gerekir. Yayımlanan modelin performans kanıtı, çalışmanın Kuzey Afrika, Avrupa ve Orta Doğu’yu kapsayan alanına aittir. [Bölgesel uyarlama rehberi ve test sonuçları](docs/07-adapt-to-new-regions.md).
+
 Ana sayfadaki üç örnekte MAIAC, CAMS ve RF–SF ürünü aynı AOD renk ölçeğinde gösteriliyor. Geçiş panelinde Terra turuncu, Aqua mor, iki uydunun ortak kapsaması pembe. [Üç örnek güne bak](README.md#three-daily-examples).
 
 1. [Veri ve uydu geçişleri](docs/01-prepare-inputs.md). MAIAC arşivinin kapsamı, Terra/Aqua geçişleri ve UTC hizalama.
