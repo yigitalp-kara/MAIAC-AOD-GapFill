@@ -2,6 +2,8 @@
 
 This repository contains the experiment and production code for daily 550 nm aerosol optical depth (AOD) reconstruction on a 0.05° grid from 10° to 50° N and 30° W to 70° E. The analysis uses 2003–2025 MODIS Terra/Aqua MAIAC retrievals, CAMS EAC4 and ERA5 predictors aligned to nominal overpass times, and AERONET Version 3 Level 2.0 observations for ground comparison.
 
+This research was supported by the Scientific Research Projects Department of Istanbul Technical University (BAP) under Project No. MDK-2026-49382. This research was also supported by the Scientific and Technological Research Council of Türkiye (TÜBİTAK) under the 1002-A Rapid Support Program (Project No. 126Y517).
+
 ## Study scale
 
 - **420,034 MAIAC granules** and **26.18 billion gridded overpass records** processed across 23 years of Terra and Aqua observations. [Data preparation](docs/01-prepare-inputs.md)

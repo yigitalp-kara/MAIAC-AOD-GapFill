@@ -2,6 +2,8 @@
 
 Bu depo 2003–2025 dönemi için 0,05° çözünürlüklü günlük AOD₅₅₀ ürününü hazırlayan kodu ve deney ayarlarını içerir. Çalışma MODIS Terra/Aqua MAIAC gözlemlerini, uydu geçiş saatlerine hizalanan CAMS EAC4 ve ERA5 alanlarını ve AERONET V3 Seviye 2.0 yer ölçümlerini kullanır.
 
+Bu araştırma, İstanbul Teknik Üniversitesi Bilimsel Araştırma Projeleri (BAP) birimi tarafından MDK-2026-49382 numaralı proje kapsamında ve Türkiye Bilimsel ve Teknolojik Araştırma Kurumu (TÜBİTAK) tarafından 1002-A Hızlı Destek Programı kapsamında (Proje No. 126Y517) desteklenmiştir.
+
 ## Çalışmanın ölçeği
 
 - 23 yıllık Terra ve Aqua gözlemlerinde **420.034 MAIAC granülü** ve **26,18 milyar grid kaydı** işlendi. Grid kayıtları nominal uydu geçişlerine ait. [Veri hazırlığı](docs/01-prepare-inputs.md)
